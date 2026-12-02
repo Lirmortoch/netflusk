@@ -8,12 +8,12 @@ export default function Home({}) {
   return (
     <main className='main main-page'>
       <Trending moviesOrShows={moviesOrShows} />
-      <Popular moviesOrShows={moviesOrShows}/>
-      <NowPlaying moviesOrShows={moviesOrShows}/>
+      <Popular moviesOrShows={moviesOrShows} />
+      <NowPlaying moviesOrShows={moviesOrShows} />
 
       {moviesOrShows === 'movies' ? <UpcomingMovies /> : null}
 
-      <TopRated moviesOrShows={moviesOrShows}/>
+      <TopRated moviesOrShows={moviesOrShows} />
     </main>
   );
 }
