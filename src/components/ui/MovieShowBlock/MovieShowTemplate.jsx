@@ -1,4 +1,4 @@
-export default function MovieShowTemplate({ name }) {
+export default function MovieShowTemplate({ name = undefined }) {
   return (
     <section className={`page-block${name !== undefined ? ` ${name}` : ''}`}>
       <div className={`page-block__header`}></div>

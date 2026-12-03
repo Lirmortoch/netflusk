@@ -442,17 +442,17 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
-
 .main-page__block {
   width: 95%;
   
   margin-left: auto;
   margin-right: auto;
 }
+
 .page-block {
   
 }
-.page-block:not(:last-of-type) {
+.main-page > :not(:last-child) {
   margin-bottom: 50px;
 }
 
@@ -561,14 +561,15 @@ h1, h2, h3, h4, h5, h6 {
 .loader-slider .slider__wrap {
   background-color: gray;
   min-height: 300px;
+
   border-radius: 10px;
-  animation: slider-loader-animation 0.5s infinite linear;
+  animation: slider-loader-animation 0.75s infinite linear;
 }
 .loader-slider > .page-block__header {
   height: 1.5em;
   width: 300px;
   border-radius: 10px;
-  animation: slider-loader-animation 0.5s infinite linear;
+  animation: slider-loader-animation 0.75s infinite linear;
 }
 
 .page-block__slider {

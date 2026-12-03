@@ -1,18 +1,16 @@
-
+import { useRef } from "react";
 import useShowOnScroll from "./useShowOnScroll";
 
-export default function ShowOnScroll({ children, Loader, elemRef }) {
-  const {
-    show
-  } = useShowOnScroll(elemRef);
+export default function ShowOnScroll({ children, Loader, visibilityCoefficient = 0.5 }) {
+  const elemRef = useRef();
 
-  if (!show) {
-    return (<Loader />);
-  }
+  const {
+    show,
+  } = useShowOnScroll(children, elemRef, visibilityCoefficient);
 
   return (
-    <>
-      {children}
-    </>
+    <div ref={elemRef}>
+      {show ? children : <Loader />}
+    </div>
   );
 }
