@@ -6,7 +6,7 @@ export default function ShowOnScroll({ children, Loader, visibilityCoefficient =
 
   const {
     show,
-  } = useShowOnScroll(children, elemRef, visibilityCoefficient);
+  } = useShowOnScroll(elemRef, visibilityCoefficient);
 
   return (
     <div ref={elemRef}>
