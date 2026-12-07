@@ -19,7 +19,7 @@ export default function Home({}) {
       <Trending moviesOrShows={moviesOrShows} />
       <Popular moviesOrShows={moviesOrShows} />
 
-      <ShowOnScroll Loader={HomePageBlockLoader} visibilityCoefficient={0.15} >
+      <ShowOnScroll Loader={HomePageBlockLoader} visibilityCoefficient={0.25} >
         <Suspense fallback={<HomePageBlockLoader />}>
           <NowPlaying moviesOrShows={moviesOrShows} />
         </Suspense>
@@ -28,7 +28,7 @@ export default function Home({}) {
       {
         moviesOrShows === 'movies' 
           ?  (
-            <ShowOnScroll Loader={HomePageBlockLoader} visibilityCoefficient={0.15} >
+            <ShowOnScroll Loader={HomePageBlockLoader} visibilityCoefficient={0.25} >
               <Suspense fallback={<HomePageBlockLoader />}>
                 <UpcomingMovies />
               </Suspense>
@@ -37,7 +37,7 @@ export default function Home({}) {
           : null
       }
 
-      <ShowOnScroll Loader={HomePageBlockLoader} visibilityCoefficient={0.15} >
+      <ShowOnScroll Loader={HomePageBlockLoader} visibilityCoefficient={0.25} >
         <Suspense fallback={<HomePageBlockLoader />}>
           <TopRated moviesOrShows={moviesOrShows} />
         </Suspense>

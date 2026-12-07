@@ -1,10 +1,13 @@
 import { useState, useRef, useEffect } from "react";
+import useDetectDeviceWidth from "../../../hooks/useDetectDeviceWidth";
 
 const useSlider = (children) => {
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
   const [scrollAmount, setScrollAmount] = useState(0);
   const sliderRef = useRef();
+
+  const width = useDetectDeviceWidth();
 
   const scrollOptions = {
     top: 0,
@@ -17,8 +20,10 @@ const useSlider = (children) => {
     sliderRef.current?.scrollBy({...scrollOptions, left: -scrollAmount});
   }
 
+  const scrollCoefficient = width > 514 ? 0.9 : 0.65;
+
   function handleSetScrollAmount() {
-    setScrollAmount(sliderRef.current?.clientWidth  * 0.9);
+    setScrollAmount(sliderRef.current?.clientWidth  * scrollCoefficient);
   }
   useEffect(() => {
     handleSetScrollAmount();
