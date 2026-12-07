@@ -31,15 +31,17 @@ const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, hasArrow 
     let direction = '';
     let isTrue = false;
 
-    if (distanceToRight < 5) {
+    if (distanceToRight < 15) {
       direction = 'right';
       isTrue = true;
-    } else if (distanceToLeft < 5) {
+    } else if (distanceToLeft < 15) {
       direction = 'left';
       isTrue = true;
     }
     
     let left = idealLeft;
+    let top = btnRect.bottom;
+
     if (isTrue && direction === 'right') {
       // button padding: 5px, arrow size: 10px
       const correctArrow = Math.ceil(contentWidth / 10) - 5;
@@ -53,7 +55,7 @@ const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, hasArrow 
     setTooClose({ isTrue, direction });
     setDropdownPosition({
       position: 'absolute',
-      top: `${btnRect.bottom}px`,
+      top: `${top}px`,
       left: `${left}px`,
     });
 

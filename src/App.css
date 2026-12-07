@@ -115,21 +115,20 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-self: center;
   justify-self: center;
+  gap: 15px;
 }
 .header-nav__links {
   color: var(--text-color);
   transition: all 0.3s ease 0s;
+  padding: 0.375em 0;
 }
-.header-nav__links:not(.dropdown):hover {
+.header-nav__links:hover {
   opacity: 0.75;
-}
-.header-nav__links:not(:last-child) {
-  margin-right: 15px;
 }
 .links__button {
   font-size: 0.88889em;
 }
-.header-nav__links > .dropdown__button {
+.header-nav__links.dropdown__button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -150,7 +149,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Dropdown styles */
 .dropdown {
-  width: fit-content;
+  /* width: fit-content; */
   height: fit-content;
 
   position: relative;
@@ -252,7 +251,13 @@ h1, h2, h3, h4, h5, h6 {
 /* Link lists styles */
 .links__list {
   width: 100px;
-  padding: 10px 0;
+}
+.link-list__wrap {
+  padding: 5px;
+
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 0.5em;
 }
 .link-list__item {
   transition: all 0.25s ease 0s;
@@ -261,7 +266,7 @@ h1, h2, h3, h4, h5, h6 {
 
   padding: 3px 0;
 
-  display: flex;
+  border-radius: 5px;
 
   color: var(--text-color);
 }
@@ -713,6 +718,31 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Media Quires */
+@media screen and (max-width: 767px) {
+  .header-nav__links > .dropdown__content > .links__list {
+    width: max-content;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 0.5em;
+
+    padding: 0.75em 1em;
+  }
+  .link-list__item > * {
+    display: block;
+    width: 100%;
+  }
+  .link-list__item .dropdown__button {
+    padding-top: 2px;
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+  .link-list__item:last-child:hover {
+    cursor: pointer;
+  }
+  .link-list__item .header-nav__links:hover {
+    opacity: 1;
+  }
+}
 @media screen and (min-width: 2000px) {
   :root {
     font-size: 18px;
