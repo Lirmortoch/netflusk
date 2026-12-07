@@ -123,8 +123,16 @@ h1, h2, h3, h4, h5, h6 {
 .header-nav__links:not(.dropdown):hover {
   opacity: 0.75;
 }
-.header-nav__links:not(:last-of-type) {
+.header-nav__links:not(:last-child) {
   margin-right: 15px;
+}
+.links__button {
+  font-size: 0.88889em;
+}
+.header-nav__links > .dropdown__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Toolbar styles */
@@ -705,12 +713,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Media Quires */
-@media screen and (max-width: 570px) {
-
-}
-@media screen and (max-width: 1440px) {
-  
-}
 @media screen and (min-width: 2000px) {
   :root {
     font-size: 18px;

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-// import Dropdown from "../ui/Dropdown/Dropdown.jsx";
+import Dropdown from "../ui/Dropdown/Dropdown.jsx";
 
 export default function NavBar() {
   return (
@@ -8,8 +8,6 @@ export default function NavBar() {
       <Link to={`/`} className="header-nav__links">Home</Link>
       <Link to={``} className="header-nav__links">Discover</Link>
 
-
-      {/* Later
       <Link to={``} className="header-nav__links">Search</Link>
       <Dropdown 
         dropdownBtn={{text: 'People', classes: "links__button",}}
@@ -22,7 +20,7 @@ export default function NavBar() {
               <Link to={``}>Popular</Link>
             </li>
           </ul>
-      </Dropdown> */}
+      </Dropdown>
     </nav>
   );
 }

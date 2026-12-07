@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import useDetectDeviceWidth from "../../../hooks/useDetectDeviceWidth";
+import useMediaQuery from "../../../hooks/useMediaQuery";
 
 const useSlider = (children) => {
   const [atStart, setAtStart] = useState(true);
@@ -7,7 +7,7 @@ const useSlider = (children) => {
   const [scrollAmount, setScrollAmount] = useState(0);
   const sliderRef = useRef();
 
-  const width = useDetectDeviceWidth();
+  const isMobile = useMediaQuery('(max-width: 514px)');
 
   const scrollOptions = {
     top: 0,
@@ -20,7 +20,7 @@ const useSlider = (children) => {
     sliderRef.current?.scrollBy({...scrollOptions, left: -scrollAmount});
   }
 
-  const scrollCoefficient = width > 514 ? 0.9 : 0.65;
+  const scrollCoefficient = isMobile ? 0.9 : 0.65;
 
   function handleSetScrollAmount() {
     setScrollAmount(sliderRef.current?.clientWidth  * scrollCoefficient);
