@@ -1,7 +1,7 @@
 import { useFetch } from "../../../hooks/useFetch";
 import PageSlider from "./PageSlider";
 
-export default function MediaSlider({ fetchFnc, fncArgs = [], normalizeFnc, sliderClasses = undefined, Card }) {
+export default function MediaSlider({ fetchFnc, fncArgs = [], normalizeFnc, sliderClasses = undefined, Card, Loader }) {
   const {
     isFetching: isLoading,
     error: blockError,
@@ -15,11 +15,7 @@ export default function MediaSlider({ fetchFnc, fncArgs = [], normalizeFnc, slid
   let blockItems = blockData?.results;
 
   if (isLoading) {
-    return ( 
-      <div className={`slider horizontal-slider main-page-block__slider page-block__slider loader-slider`}>
-        <ul className="slider__wrap"></ul>
-      </div>
-    );
+    return ( <Loader /> );
   }
   if (blockError || !blockItems?.length) {
     return <p>Error</p>;

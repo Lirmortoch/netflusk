@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
-import { handleLogout } from "../../store/loginSessionReducer";
+import { handleLogout } from "../../../store/loginSessionReducer";
 
-import Dropdown from "../ui/Dropdown/Dropdown";
+import Dropdown from "../../ui/Dropdown/Dropdown";
 import ProfileAvatar from "./ProfileAvatar";
 
 export default function OptionList({}) {
@@ -26,7 +26,7 @@ export default function OptionList({}) {
       <Dropdown
         dropdownBtn={{ classes: 'profile-tools-btn', text: <ProfileAvatar hasAvatar={loginSession?.avatar.tmdb.avatar_path !== null} avatar={loginSession?.avatar} username={loginSession.username} /> }}
         dropdownStyles="dropdown profile-tools"
-        dropdownContentStyles="dropdown-styles-2 dropdown-styles-arrow"
+        dropdownContentStyles="dropdown-styles-2"
         dropdownType='click'
         isSmart={true}
       >

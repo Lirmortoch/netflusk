@@ -1,9 +1,9 @@
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-import { createRequestToken } from "../../store/loginSessionReducer";
+import { createRequestToken } from "../../../store/loginSessionReducer";
 
-import { error } from "../../utils/logger";
+import { error } from "../../../utils/logger";
 
 export default function LoginBtn({ btnClassName }) {
   const dispatch = useDispatch();

@@ -2,7 +2,8 @@ import { lazy, Suspense } from "react";
 import { useSelector } from "react-redux";
 
 import LoginBtn from './LoginBtn.jsx';
-import Loader1 from "../ui/Loaders/Loader1.jsx";
+import Loader1 from "../../ui/Loaders/Loader1.jsx";
+import ProfileLoader from "./ProfileLoader.jsx";
 
 const OptionList = lazy(() => import("./OptionList.jsx"));
 
@@ -13,13 +14,13 @@ export default function ProfileTools({}) {
 
   if (loginSession !== null && loginStatus === 'user-succeeded' && loginError === null) {
     elem = (
-      <Suspense fallback={<Loader1 />}>
+      <Suspense fallback={<ProfileLoader />}>
         <OptionList />
       </Suspense>
     );
   }
   else if (loginStatus.includes('loading')) {
-    elem = <Loader1 />;
+    elem = <ProfileLoader />;
   }
 
   return (

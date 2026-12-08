@@ -21,7 +21,7 @@ export default function MovieShowBlock({ moviesOrShows, moviesFnc = undefined, s
   let blockItems = blockData?.results;
 
   if (isLoading) {
-    return <MovieShowTemplate name={'loader-slider'} />;
+    return <MovieShowTemplate name={'loader-gray-opacity'} />;
   }
   if (blockError || !blockItems?.length) {
     return <p>Error</p>;

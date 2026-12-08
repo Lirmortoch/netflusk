@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 
-import Dropdown from "../ui/Dropdown/Dropdown.jsx";
+import Dropdown from "../../ui/Dropdown/Dropdown.jsx";
 
 import ThemeButton from './ThemeButton.jsx';
 import ThemeList from "./ThemeList.jsx";

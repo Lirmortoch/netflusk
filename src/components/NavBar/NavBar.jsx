@@ -1,7 +1,7 @@
 import useMediaQuery from "../../hooks/useMediaQuery.js";
 
 import DesktopNavBar from "./DesktopNavBar.jsx";
-import MobileNavBar from "./MobileNavBar.jsx";
+import MobileNavBar from "./MobileNavBar/MobileNavBar.jsx";
 
 export default function NavBar() {
   const isMobile = useMediaQuery('(max-width: 767px)');

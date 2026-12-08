@@ -1,7 +1,7 @@
 import { useSelector, useDispatch } from "react-redux";
 
-import { handleSetTheme } from "../../store/appReducer.js";
-import { wordToRegularCase } from '../../utils/utils.js'
+import { handleSetTheme } from "../../../store/appReducer.js";
+import { wordToRegularCase } from '../../../utils/utils.js'
 
 export default function ThemeList({ themesList, themeIcons }) {
   const theme = useSelector(({ appSettings }) => appSettings.theme);
