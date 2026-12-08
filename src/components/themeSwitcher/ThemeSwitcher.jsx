@@ -1,24 +1,14 @@
-import { useSelector, useDispatch } from "react-redux";
-
-import { handleSetTheme } from "../../store/appReducer.js";
+import { useSelector } from "react-redux";
 
 import Dropdown from "../ui/Dropdown/Dropdown.jsx";
 
-import { wordToRegularCase } from '../../utils/utils.js'
-
+import ThemeButton from './ThemeButton.jsx';
+import ThemeList from "./ThemeList.jsx";
 import { SunIcon, MoonIcon, SystemSettingsIcon } from "./Icons.jsx";
 
 // Theme switcher
-function ThemeButton({icon}) {
-  return (
-    <div>
-      {icon}
-    </div>
-  );
-}
 export default function ThemeSwitcher() {
   const theme = useSelector(({ appSettings }) => appSettings.theme);
-  const dispatch = useDispatch();
 
   const themeIcons = {
     'light': <SunIcon />,
@@ -26,21 +16,6 @@ export default function ThemeSwitcher() {
     'system': <SystemSettingsIcon />,
   }
   const themesList = Object.keys(themeIcons);
-
-  const themeList = (
-    <div>
-      <ul className="theme-switcher__list themes-list">
-        {themesList.map((item, i) => (
-          <li key={i + item[0]} className={`themes-list__item${item === theme ? ' current' : ''}`}>
-            <button onClick={() => dispatch(handleSetTheme(item))} className="theme-item">
-              <div className="theme-item__icon">{themeIcons[item]}</div>
-              <p className="theme-item__text">{wordToRegularCase(item)}</p>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
   
   return (
     <Dropdown 
@@ -51,7 +26,7 @@ export default function ThemeSwitcher() {
       isSmart={true}
       smartOptions={{ onMiddle: true }}
       >
-        {themeList}
+        <ThemeList themesList={themesList} themeIcons={themeIcons} />
     </Dropdown>
   );
 }

@@ -120,7 +120,7 @@ h1, h2, h3, h4, h5, h6 {
 .header-nav__links {
   color: var(--text-color);
   transition: all 0.3s ease 0s;
-  padding: 0.375em 0;
+  padding: 4px 0;
 }
 .header-nav__links:hover {
   opacity: 0.75;
@@ -140,16 +140,11 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: end;
   gap: 10px;
-
-  /* justify-self: end; */
-}
-.toolbar-button {
-  
 }
 
 /* Dropdown styles */
 .dropdown {
-  /* width: fit-content; */
+  width: fit-content;
   height: fit-content;
 
   position: relative;

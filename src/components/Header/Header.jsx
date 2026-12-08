@@ -1,5 +1,5 @@
-import NavBar from "./NavBar";
-import Toolbar from "../Toolbar/Toolbar";
+import NavBar from "../NavBar/NavBar.jsx";
+import Toolbar from "../Toolbar/Toolbar.jsx";
 
 export default function Header({}) {
   return (

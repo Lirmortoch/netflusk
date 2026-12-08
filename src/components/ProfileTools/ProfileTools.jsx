@@ -1,8 +1,8 @@
 import { lazy, Suspense } from "react";
 import { useSelector } from "react-redux";
 
-import LoginBtn from './LoginBtn';
-import Loader1 from "../ui/Loaders/Loader1";
+import LoginBtn from './LoginBtn.jsx';
+import Loader1 from "../ui/Loaders/Loader1.jsx";
 
 const OptionList = lazy(() => import("./OptionList.jsx"));
 
