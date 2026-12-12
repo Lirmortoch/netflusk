@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const appSlicer = createSlice({
+const appSlice = createSlice({
   name: 'appSettings',
   initialState: {
     theme: 'light',
@@ -24,7 +24,7 @@ const appSlicer = createSlice({
   }
 });
 
-const { setTheme, setHasAuth, setMovieOrShow } = appSlicer.actions;
+const { setTheme, setHasAuth, setMovieOrShow } = appSlice.actions;
 
 const handleSetTheme = (theme) => {
   return (dispatch) => {
@@ -45,4 +45,4 @@ const handleSetMovieOrShow = (movieOrShow) => {
 
 export { handleSetTheme, handleSetHasAuth, handleSetMovieOrShow }
 
-export default appSlicer.reducer;
+export default appSlice.reducer;

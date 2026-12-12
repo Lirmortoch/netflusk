@@ -26,9 +26,11 @@
 
   --text-color: light-dark(#131313, #f1f1f1);
   --bg-color: light-dark(#f1f1f1, #131313);
+
   --accent-color: light-dark(#e2a432, #3c6fea);
   --accent-color-2: light-dark(#ebac37, #3f76f8);
   --accent-color-3: light-dark(#f7b53b, #417aff);
+
   --logo-color: light-dark(#8e24aa, #c054fc);
 
   --hover-color: light-dark(rgba(141, 141, 141, 0.15), rgba(201, 201, 201, 0.15));
@@ -47,6 +49,16 @@
 
   font-size: 16px;
 }
+/* body.movies {
+  --accent-color: light-dark(#e2a432, #3c6fea);
+  --accent-color-2: light-dark(#ebac37, #3f76f8);
+  --accent-color-3: light-dark(#f7b53b, #417aff);
+}
+body.shows {
+  --accent-color: light-dark(#b031d3, #b24ee9);
+  --accent-color-2: light-dark(#ad3c91, #c66ee6);
+  --accent-color-3: light-dark(#d18a38, #6688e7);
+} */
 
 button {
   background-color: transparent;
@@ -475,17 +487,33 @@ h1, h2, h3, h4, h5, h6 {
   margin-inline: auto;
 }
 
-
-/* Main (Home) page styles */
-.main-page {
+/* Page styles */
+.page {
   width: 95%;
   margin: 0 auto;
 }
 
-.page-block {
-  
+/* Movie-Show switcher styles */
+.movie-show-switcher {
 }
-.main-page > :not(:last-child) {
+.movie-show-switcher__button {
+}
+.mss-btn {
+}
+.movie {
+}
+.active {
+}
+.mss-btn__text {
+}
+.show {
+}
+
+/* Main (Home) page styles */
+.main-page > .movie-show-switcher {
+  margin-bottom: 2.25em;
+}
+.main-page__wrap > :not(:last-child) {
   margin-bottom: 3.125em; /* 50px */
 }
 
@@ -654,7 +682,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .movie-show-card .card__link {
-  color: var(--text-color);
+  color: #f1f1f1;
 }
 
 .movie-show-card .card__wrap {
