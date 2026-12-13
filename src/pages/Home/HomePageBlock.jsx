@@ -1,7 +1,7 @@
 import PageBlock from "../../components/ui/PageBlock/PageBlock";
 import MovieShowSlider from "../../components/ui/MovieShowSlider/MovieShowSlider";
 
-export default function HomePageBlock({ title, name, actions = null, moviesOrShows, moviesFnc = undefined, showsFnc = undefined, fncArgs = []}) {
+export default function HomePageBlock({ title, name, actions = null, moviesFnc = undefined, showsFnc = undefined, fncArgs = []}) {
   return (
     <PageBlock
       title={title}
@@ -9,7 +9,6 @@ export default function HomePageBlock({ title, name, actions = null, moviesOrSho
       actions={actions}
     >
       <MovieShowSlider
-        moviesOrShows={moviesOrShows}
         moviesFnc={moviesFnc}
         showsFnc={showsFnc}
         fncArgs={fncArgs}

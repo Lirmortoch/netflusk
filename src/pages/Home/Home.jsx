@@ -23,6 +23,7 @@ export default function Home({}) {
       <div className="page__wrap main-page__wrap">
         <Trending moviesOrShows={moviesOrShows} />
         <Popular moviesOrShows={moviesOrShows} />
+        
         <ShowOnScroll Loader={HomePageBlockLoader} visibilityCoefficient={0.25} >
           <Suspense fallback={<HomePageBlockLoader />}>
             <NowPlaying moviesOrShows={moviesOrShows} />

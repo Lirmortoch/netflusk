@@ -9,7 +9,6 @@ export default function TopRated({ moviesOrShows }) {
     <HomePageBlock
       title={title}
       name={'top-rated main-page__block'}
-      moviesOrShows={moviesOrShows}
       moviesFnc={getTopRatedMovies}
       showsFnc={getTopRatedShows}
     />

@@ -7,7 +7,6 @@ export default function UpcomingMovies({}) {
     <HomePageBlock
       title={'Upcoming Movies'}
       name={'upcoming main-page__block'}
-      moviesOrShows={'movies'}
       moviesFnc={getUpcomingMovies}
     />
   );

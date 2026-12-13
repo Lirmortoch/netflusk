@@ -9,8 +9,7 @@ export default function Popular({ moviesOrShows }) {
   return (
     <HomePageBlock
       title={title}
-      name={'popular'}
-      moviesOrShows={moviesOrShows}
+      name={'popular main-page__block'}
       moviesFnc={getPopularMovies}
       showsFnc={getPopularShows}
     />

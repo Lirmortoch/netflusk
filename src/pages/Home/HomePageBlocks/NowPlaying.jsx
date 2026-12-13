@@ -11,7 +11,6 @@ export default function NowPlaying({ moviesOrShows }) {
     <HomePageBlock
       title={title}
       name={name}
-      moviesOrShows={moviesOrShows}
       moviesFnc={getNowPlayingMovies}
       showsFnc={getOnTheAirTodayShows}
     />

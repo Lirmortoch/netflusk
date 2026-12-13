@@ -27,8 +27,7 @@ export default function Trending({ moviesOrShows }) {
   return (
     <HomePageBlock 
       title={title}
-      name={'trending'}
-      moviesOrShows={moviesOrShows}
+      name={'trending main-page__block'}
       moviesFnc={getTrendingMovies}
       showsFnc={getTrendingShows}
       fncArgs={[trendingTimeWindow]}

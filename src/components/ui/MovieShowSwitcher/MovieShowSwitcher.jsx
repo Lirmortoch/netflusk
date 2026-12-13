@@ -1,25 +1,41 @@
-import { useDispatch } from "react-redux";
-
-import { handleSetMovieOrShow } from "../../../store/appReducer";
+import MovieShowSwitcherBtn from './MovieShowSwitcherBtn';
+import useMovieShowSwitcher from "./useMovieShowSwitcher";
 
 export default function MovieShowSwitcher({}) {
-  const dispatch = useDispatch();
+  const {
+    moviesOrShows,
+    indicator,
 
-  function handleSetClick(e) {
-    const value = e.currentTarget.value;
-    dispatch(handleSetMovieOrShow(value));
-  }
+    movieBtnRef,
+    showBtnRef,
+    
+    handleSetClick,
+  } = useMovieShowSwitcher();
 
   return (
     <div className="movie-show-switcher">
-      <button className="movie-show-switcher__button mss-btn movie active" value={'movies'} onClick={handleSetClick}>
-        <span className="mss-btn__text">Movies</span>
-        <span className="mss-btn__active-highlighter"></span>
-      </button>
+      <MovieShowSwitcherBtn 
+        text={'Movies'}
+        additionalClasses={`movie${moviesOrShows === 'movies' ? ' active' : ''}`}
+         
+        value={'movies'} 
+        onClick={handleSetClick} 
+        ref={movieBtnRef}>
+      </MovieShowSwitcherBtn>
       
-      <button className="movie-show-switcher__button mss-btn show" value={'shows'} onClick={handleSetClick}>
-        <span className="mss-btn__text">Shows</span>
-      </button>
+      <MovieShowSwitcherBtn 
+        text={'TV Series'}
+        additionalClasses={`show${moviesOrShows === 'shows' ? ' active' : ''}`}
+         
+        value={'shows'} 
+        onClick={handleSetClick} 
+        ref={showBtnRef}>
+      </MovieShowSwitcherBtn>
+
+      <div className="mss-btn__active-highlighter" style={{
+        width: `${indicator.width}px`,
+        transform: `translateX(${indicator.left}px)`,
+      }}></div>
     </div>
   );
 }
