@@ -4,25 +4,26 @@ import useOnClickOutside from "../../../hooks/useOnClickOutside";
 import useDetectDevice from "../../../hooks/useDetectDevice";
 import useAnimation from '../../../hooks/useAnimation';
 
-const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, hasArrow = false) => {
+const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, hasArrow = false, dropdownStyles, dropdownContentStyles) => {
   const [show, setShow] = useState(false);
   const [tooClose, setTooClose] = useState({ isTrue: false, direction: '' });
   const [dropdownPosition, setDropdownPosition] = useState(null);
 
   const { mounted, visible } = useAnimation(show);
+  const device = useDetectDevice();
 
   const dropdownRef = useRef(null);
   const dropdownContentRef = useRef(null);
   const dropdownBtnRef = useRef(null);
 
-  useLayoutEffect(() => {
+  const handleSetDropDownPosition = () => {
     if (!mounted || !isSmart || !dropdownBtnRef.current || !dropdownContentRef.current) return;
 
     const btnRect = dropdownBtnRef.current.getBoundingClientRect();
     const contentWidth = dropdownContentRef.current.offsetWidth;
 
     let idealLeft = smartOptions.onMiddle
-      ? btnRect.left + btnRect.width / 2 - contentWidth / 2
+      ? Math.ceil(btnRect.left + btnRect.width / 2 - contentWidth / 2)
       : btnRect.left;
 
     const distanceToRight = window.innerWidth - (idealLeft + contentWidth);
@@ -35,6 +36,7 @@ const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, hasArrow 
       direction = 'right';
       isTrue = true;
     } else if (distanceToLeft < 15) {
+      console.log('here')
       direction = 'left';
       isTrue = true;
     }
@@ -42,14 +44,11 @@ const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, hasArrow 
     let left = idealLeft;
     let top = btnRect.bottom;
 
-    if (isTrue && direction === 'right') {
-      // button padding: 5px, arrow size: 10px
-      const correctArrow = Math.ceil(contentWidth / 10) - 5;
-      left = btnRect.right - contentWidth + (hasArrow && (correctArrow * 1.1));
-    } else if (isTrue && direction === 'left') {
-      // button padding: 5px, arrow size: 10px
-      const correctArrow = Math.ceil(contentWidth / 10) - 5;
-      left = btnRect.left + (hasArrow && (correctArrow * 1.1));
+    if (isTrue) {
+      const buttonsPadding = parseFloat(getComputedStyle(dropdownBtnRef.current).getPropertyValue('padding-right'));
+
+      if (direction === 'right') left = btnRect.right - contentWidth - (buttonsPadding / 4);
+      else if (direction === 'left') left = btnRect.left + (buttonsPadding / 4);
     }
 
     setTooClose({ isTrue, direction });
@@ -58,12 +57,18 @@ const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, hasArrow 
       top: `${top}px`,
       left: `${left}px`,
     });
+  }
 
+  useLayoutEffect(() => {
+    handleSetDropDownPosition();
+
+    window.addEventListener('resize', handleSetDropDownPosition);
+    return () => {
+      window.removeEventListener('resize', handleSetDropDownPosition);
+    }
   }, [mounted]);
 
   useOnClickOutside([dropdownRef, dropdownBtnRef], () => setShow(false), dropdownType !== 'hover' && show);
-
-  const device = useDetectDevice();
 
   const handleToggleDropdown = () => setShow(prevShow => !prevShow);
   const handleOpenDropdown = () => setShow(true);
@@ -86,17 +91,40 @@ const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, hasArrow 
     }
   }
 
+  let additionalClasses = `${tooClose.isTrue ? 'tooClose-' + tooClose.direction + ' ' : ''}${show ? 'open' : ''}`;
+
+  if (isSmart) {
+    let smartOptionsClass = '';
+    const smartOptionsArray = Object.entries(smartOptions);
+
+    smartOptionsArray.forEach((item, idx) => {
+      if (item) {
+        const temp = item[0].slice(2).toLowerCase();
+        smartOptionsClass += temp === 'middle' ? `drop-on-${temp}` : `drop-${temp}`;
+      }
+      if (smartOptionsArray.length > 1 && idx !== smartOptionsArray.length - 1) smartOptionsClass += ' ';
+    });
+
+    additionalClasses = `${tooClose.isTrue ? 'tooClose-' + tooClose.direction + ' ' : ''}${visible ? 'open' : ''} smart${smartOptionsClass === '' ? '' : ` ${smartOptionsClass}`}`;
+  }
+
+  const dropdownClass = [dropdownStyles, dropdownContentStyles, additionalClasses].join(' ');
+
   return {
     show,
-    dropdownRef,
-    wrapperEvents,
-    buttonEvents,
-    dropdownContentRef,
-    tooClose,
-    dropdownBtnRef,
-    dropdownPosition,
     mounted,
     visible,
+    tooClose,
+    dropdownPosition,
+
+    dropdownRef,
+    dropdownContentRef,
+    dropdownBtnRef,
+
+    wrapperEvents,
+    buttonEvents,
+
+    dropdownClass,
   }
 }
 

@@ -1,4 +1,6 @@
-export const wordToRegularCase = word => word[0].toUpperCase() + word.slice(1);
+export function wordToRegularCase(word) {
+  return word[0].toUpperCase() + word.slice(1);
+}
 
 export function getJSON(key, fallback = null) {
   try {

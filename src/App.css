@@ -225,7 +225,7 @@ h1, h2, h3, h4, h5, h6 {
 .dropdown-styles-arrow > .dropdown__content {
   top: calc(100% + calc(var(--dropdown-top-square-size) / 2) + 2px);
 }
-.dropdown-styles-arrow > .dropdown__content > div::before {
+.dropdown-styles-arrow > .dropdown__content > .dropdown-content__arrow-block::before {
   content: '';
 
   display: block;
@@ -246,13 +246,13 @@ h1, h2, h3, h4, h5, h6 {
   transform: rotate(45deg);
 }
 
-.dropdown-styles-arrow.tooClose-right > .dropdown__content > div::before {
+.dropdown-styles-arrow.tooClose-right > .dropdown__content > .dropdown-content__arrow-block::before {
   left: calc(90% - var(--dropdown-top-square-size) / 2);
   translate: -50% 0%;
 }
-.dropdown-styles-arrow.tooClose-left > .dropdown__content > div::before {
-  right: calc(90% - var(--dropdown-top-square-size) / 2);
-  translate: 50% 0%;
+.dropdown-styles-arrow.tooClose-left > .dropdown__content > .dropdown-content__arrow-block::before {
+  left: calc(18% - var(--dropdown-top-square-size) / 2);
+  translate: -50% 0%;
 }
 
 /* Link lists styles */
@@ -367,11 +367,14 @@ h1, h2, h3, h4, h5, h6 {
 
 .profile-tools__wrap {
   width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .profile-tools-btn, .profile-tools__login-btn {
   transition: all 0.3s ease 0s;
   border-radius: 5px;
-  padding: 10px; /* 5px */
+  /* padding: 10px; /* 5px */
 }
 .profile-tools__list {
 
@@ -530,7 +533,8 @@ h1, h2, h3, h4, h5, h6 {
 .mss-btn:not(.active):hover {
   opacity: 0.84;
 }
-/* .mss-btn__active-highlighter {
+/* Save for later
+.mss-btn__active-highlighter {
   position: absolute;
   left: 0;
   bottom: 0;
@@ -552,15 +556,7 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   z-index: 2;
 } */
-.movie {
-}
-.active {
-}
-.mss-btn__text {
-  
-}
-.show {
-}
+
 
 /* Main (Home) page styles */
 .main-page__wrap > :not(:last-child) {

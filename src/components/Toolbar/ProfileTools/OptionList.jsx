@@ -9,23 +9,21 @@ export default function OptionList({}) {
   const dispatch = useDispatch();
 
   const optionsList = (
-    <div>
-      <ul className="profile-tools__list tools-list">
-        <li className="tools-list__item">
-          <a href="https://www.themoviedb.org/settings/account">Account Settings</a>
-        </li>
-        <li className="tools-list__item">
-          <button onClick={() => dispatch(handleLogout())}>Logout</button>
-        </li>
-      </ul>
-    </div>
+    <ul className="profile-tools__list tools-list">
+      <li className="tools-list__item">
+        <a href="https://www.themoviedb.org/settings/account">Account Settings</a>
+      </li>
+      <li className="tools-list__item">
+        <button onClick={() => dispatch(handleLogout())}>Logout</button>
+      </li>
+    </ul>
   );
 
   return (
     <div className="profile-tools__wrap">
       <Dropdown
         dropdownBtn={{ classes: 'profile-tools-btn', text: <ProfileAvatar hasAvatar={loginSession?.avatar.tmdb.avatar_path !== null} avatar={loginSession?.avatar} username={loginSession.username} /> }}
-        dropdownStyles="dropdown profile-tools"
+        dropdownStyles="dropdown profile-tools dropdown-styles-arrow"
         dropdownContentStyles="dropdown-styles-2"
         dropdownType='click'
         isSmart={true}

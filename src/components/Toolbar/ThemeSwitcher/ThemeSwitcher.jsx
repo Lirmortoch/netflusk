@@ -20,7 +20,7 @@ export default function ThemeSwitcher() {
   return (
     <Dropdown 
       dropdownBtn={{ classes: "theme-switcher__button", text: <ThemeButton icon={themeIcons[theme]} />}}
-      dropdownStyles="dropdown theme-switcher"
+      dropdownStyles="dropdown theme-switcher dropdown-styles-arrow"
       dropdownContentStyles="dropdown-styles-2"
       dropdownType='click'
       isSmart={true}
