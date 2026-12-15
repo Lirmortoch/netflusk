@@ -163,6 +163,14 @@ export const handleRestoreSession = () => {
       if (code !== 'NETWORK') localStorage.removeItem('tmdb_session_id');
 
       error(err);
+
+      dispatch(handleSetNotification({
+        type: 'error',
+        title: 'Can\'t restore session',
+        message: `Can't restore session: ${err.error}`,
+        isSet: true,
+      }));
+      
       return false;
     }
   }

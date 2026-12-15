@@ -18,11 +18,11 @@ export default function MobileNavBar({}) {
               <Link to={`/`} className="header-nav__links">Home</Link>
             </li>
             <li className="link-list__item">
-              <Link to={``} className="header-nav__links">Discover</Link>
+              <Link to={`in-progress`} className="header-nav__links">Discover</Link>
             </li>
 
             <li className="link-list__item">
-              <Link to={``} className="header-nav__links">Search</Link>
+              <Link to={`in-progress`} className="header-nav__links">Search</Link>
             </li>
 
             <li className="link-list__item">
@@ -35,7 +35,7 @@ export default function MobileNavBar({}) {
                   <ul className="links__list link-list">
                     <div className="link-list__wrap">
                       <li className="link-list__item">
-                        <Link to={``}>Popular</Link>
+                        <Link to={`in-progress`}>Popular</Link>
                       </li>
                     </div>
                   </ul>

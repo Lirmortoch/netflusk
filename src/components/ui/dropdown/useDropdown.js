@@ -4,7 +4,7 @@ import useOnClickOutside from "../../../hooks/useOnClickOutside";
 import useDetectDevice from "../../../hooks/useDetectDevice";
 import useAnimation from '../../../hooks/useAnimation';
 
-const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, hasArrow = false, dropdownStyles, dropdownContentStyles) => {
+const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, dropdownStyles, dropdownContentStyles) => {
   const [show, setShow] = useState(false);
   const [tooClose, setTooClose] = useState({ isTrue: false, direction: '' });
   const [dropdownPosition, setDropdownPosition] = useState(null);

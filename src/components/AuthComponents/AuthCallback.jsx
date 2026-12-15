@@ -8,6 +8,7 @@ import { handleSetHasAuth } from '../../store/appReducer';
 import Modal from '../ui/Modal/Modal';
 import Loading from '../ui/Loading/Loading';
 import Loader1 from '../ui/Loaders/Loader1';
+import { handleSetNotification } from '../../store/notificationReducer';
 
 export default function AuthCallback({}) {
   const [isOpen, setIsOpen] = useState(true);
@@ -50,6 +51,14 @@ export default function AuthCallback({}) {
     catch (err) {
       dispatch(handleSetHasAuth(false));
       dispatch(createGuestSession());
+
+      dispatch(handleSetNotification({
+        type: 'error',
+        title: 'Can\'t auth user',
+        message: `Can't auth user: ${err.error}`,
+        isSet: true,
+      }));
+
       throw new Error(`Can't auth user: ${err.error}`);
     }
     finally {

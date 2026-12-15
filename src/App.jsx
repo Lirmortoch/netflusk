@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { useSelector } from 'react-redux';
-import { Routes, Route } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { Routes, Route, useNavigate } from 'react-router-dom';
 
 import './assets/reset.css';
 import './App.css';
@@ -16,6 +16,26 @@ import NotificationWrap from './components/ui/Notification/NotificationWrap';
 
 const ConfirmAccount = lazy(() => import('./components/AuthComponents/ConfirmAccount'));
 const AuthCallback = lazy(() => import('./components/AuthComponents/AuthCallback'));
+
+import { handleSetNotification } from './store/notificationReducer';
+
+function InProgressRedirect({}) {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    dispatch(handleSetNotification({
+      type: 'in-progress',
+      title: 'Work in progress',
+      message: `Work in progress: will be ready as soon as possible!`,
+      isSet: true,
+    }));
+
+    navigate('/', { replace: true });
+  }, []);
+
+  return null;
+}
 
 function App() {
   useAppTheme();
@@ -36,6 +56,11 @@ function App() {
 
         <Routes>
           <Route path='/' element={<Home />} />
+
+          <Route 
+            path='in-progress' 
+            element={<InProgressRedirect />}
+          />
 
           <Route path='/confirm-account/:request_token' element={
             <Suspense fallback={<Loader1 />}>

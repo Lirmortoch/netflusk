@@ -1,5 +1,9 @@
+import { useDispatch } from "react-redux";
+
 import { useFetch } from "../../../hooks/useFetch";
 import PageSlider from "./PageSlider";
+
+import { handleSetNotification } from "../../../store/notificationReducer";
 
 export default function MediaSlider({ fetchFnc, fncArgs = [], normalizeFnc, sliderClasses = undefined, Card, Loader }) {
   const {
@@ -11,13 +15,21 @@ export default function MediaSlider({ fetchFnc, fncArgs = [], normalizeFnc, slid
     fetchFnc,
     fncArgs,
   );
+  const dispatch = useDispatch();
 
   let blockItems = blockData?.results;
+  // console.log(blockItems, isLoading, blockError)
 
   if (isLoading) {
     return ( <Loader /> );
   }
   if (blockError || !blockItems?.length) {
+    // dispatch(handleSetNotification({
+    //   type: 'error',
+    //   title: 'Can\'t load media',
+    //   message: `Can't load media: ${blockError}`,
+    //   isSet: true,
+    // }));
     return <p>Error</p>;
   }
 

@@ -1,14 +1,15 @@
 import { createPortal } from "react-dom";
-import useModal from "./useModal";
+// import useModal from "./useModal";
 
 export default function Modal({ open, children, onClose, modalClassName = '' }) {
-  const { dialog } = useModal(open);
+  // const { dialog } = useModal(open);
   const modalClass = modalClassName === '' ? 'modal' : `modal ${modalClassName}`;
 
   return createPortal(
-    <dialog className={modalClass} ref={dialog} onClose={onClose}>
-      {open ? children : null}
-    </dialog>, 
+    <div className={modalClass} onClose={onClose}>
+      {/* {open ? children : null} */}
+      { children }
+    </div>, 
     document.getElementById('modal')
   );
 }
