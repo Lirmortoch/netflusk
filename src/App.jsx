@@ -17,25 +17,24 @@ import NotificationWrap from './components/ui/Notification/NotificationWrap';
 const ConfirmAccount = lazy(() => import('./components/AuthComponents/ConfirmAccount'));
 const AuthCallback = lazy(() => import('./components/AuthComponents/AuthCallback'));
 
-import { handleSetNotification } from './store/notificationReducer';
+// import { handleSetNotification } from './store/notificationReducer';
+// function InProgressRedirect({}) {
+//   const dispatch = useDispatch();
+//   const navigate = useNavigate();
 
-function InProgressRedirect({}) {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
+//   useEffect(() => {
+//     dispatch(handleSetNotification({
+//       type: 'in-progress',
+//       title: 'Work in progress',
+//       message: `Work in progress: will be ready as soon as possible!`,
+//       isSet: true,
+//     }));
 
-  useEffect(() => {
-    dispatch(handleSetNotification({
-      type: 'in-progress',
-      title: 'Work in progress',
-      message: `Work in progress: will be ready as soon as possible!`,
-      isSet: true,
-    }));
+//     navigate('/', { replace: true });
+//   }, []);
 
-    navigate('/', { replace: true });
-  }, []);
-
-  return null;
-}
+//   return null;
+// }
 
 function App() {
   useAppTheme();
@@ -57,11 +56,7 @@ function App() {
         <Routes>
           <Route path='/' element={<Home />} />
 
-          <Route 
-            path='in-progress' 
-            element={<InProgressRedirect />}
-          />
-
+      
           <Route path='/confirm-account/:request_token' element={
             <Suspense fallback={<Loader1 />}>
               <ConfirmAccount />
