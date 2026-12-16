@@ -10,7 +10,7 @@ export default function DesktopNavBar({}) {
       <Link to={`in-progress`} className="header-nav__links">Search</Link>
       <Dropdown 
         dropdownBtn={{text: 'People', classes: "header-nav__links links__button",}}
-        dropdownContentStyles="dropdown-styles-1"
+        dropdownContentStyles="dropdown-styles-2"
         dropdownStyles="links dropdown dropdown-styles-arrow drop-on-middle"
         dropdownType='hover'
         >

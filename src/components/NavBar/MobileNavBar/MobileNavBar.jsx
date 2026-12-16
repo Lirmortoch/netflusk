@@ -28,7 +28,7 @@ export default function MobileNavBar({}) {
             <li className="link-list__item">
               <Dropdown
                 dropdownBtn={{text: 'People', classes: "header-nav__links links__button",}}
-                dropdownContentStyles="dropdown-styles-1"
+                dropdownContentStyles="dropdown-styles-2"
                 dropdownStyles="links dropdown"
                 dropdownType='hover'
                 >

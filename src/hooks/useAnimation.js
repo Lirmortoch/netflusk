@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const useAnimation = (showComponent, animationDelay = 175) => {
+const useAnimation = (showComponent, animationDelay = 165) => {
   const [mounted, setMounted] = useState(showComponent);
   const [visible, setVisible] = useState(false);
 

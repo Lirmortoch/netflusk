@@ -14,6 +14,9 @@ const notificationSlice = createSlice({
       const newNotification = action.payload;
       return newNotification;
     },
+    closeNotification(state, action) {
+      return { ...state, isSet: false };
+    },
     clearNotification(state, action) {
       return {
         type: '',
@@ -25,7 +28,7 @@ const notificationSlice = createSlice({
   },
 });
 
-const { setNotification, clearNotification } = notificationSlice.actions;
+const { setNotification, clearNotification, closeNotification } = notificationSlice.actions;
 
 export const handleSetNotification = (notification) => {
   return (dispatch) => {
@@ -35,6 +38,11 @@ export const handleSetNotification = (notification) => {
 export const handleClearNotification = () => {
   return (dispatch) => {
     dispatch(clearNotification());
+  }
+}
+export const handleCloseNotification = () => {
+  return (dispatch) => {
+    dispatch(closeNotification());
   }
 }
 
