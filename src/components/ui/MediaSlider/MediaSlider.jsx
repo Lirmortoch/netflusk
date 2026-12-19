@@ -1,13 +1,14 @@
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import { useFetch } from "../../../hooks/useFetch";
 import PageSlider from "./PageSlider";
 
 import { handleSetNotification } from "../../../store/notificationReducer";
+import MediaSliderError from "./MediaSliderError";
 
-export default function MediaSlider({ fetchFnc, fncArgs = [], normalizeFnc, sliderClasses = undefined, Card, Loader }) {
+export default function MediaSlider({ name, fetchFnc, fncArgs = [], normalizeFnc, sliderClasses = undefined, Card, Loader }) {
   const {
-    isFetching: isLoading,
+    status: blockStatus,
     error: blockError,
     fetchedData: blockData,
   } = useFetch(
@@ -16,21 +17,32 @@ export default function MediaSlider({ fetchFnc, fncArgs = [], normalizeFnc, slid
     fncArgs,
   );
   const dispatch = useDispatch();
+  const moviesOrShows = useSelector(({ appSettings }) => appSettings.moviesOrShows);
 
-  let blockItems = blockData?.results;
-  // console.log(blockItems, isLoading, blockError)
-
-  if (isLoading) {
+  const blockItems = blockData?.results;
+  const isError = blockError && blockStatus === 'failed';
+  
+  if (blockStatus === 'idle' || blockStatus === 'loading') {
     return ( <Loader /> );
   }
-  if (blockError || !blockItems?.length) {
-    // dispatch(handleSetNotification({
-    //   type: 'error',
-    //   title: 'Can\'t load media',
-    //   message: `Can't load media: ${blockError}`,
-    //   isSet: true,
-    // }));
-    return <p>Error</p>;
+  else if (isError) {
+    const title = `Couldn't load '${name}' ${moviesOrShows}`;
+
+    dispatch(handleSetNotification({
+      type: 'error',
+      title,
+      message: `${title}: ${blockError}. Try again later.`,
+      isSet: true,
+    }));
+
+    return ( 
+      <MediaSliderError title={title} />
+    );
+  }
+  else if (isError && blockItems.length === 0) {
+    return (
+      <p>No content for load!</p>
+    );
   }
 
   return (

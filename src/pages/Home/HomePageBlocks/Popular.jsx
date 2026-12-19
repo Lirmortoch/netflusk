@@ -12,6 +12,7 @@ export default function Popular({ moviesOrShows }) {
       name={'popular main-page__block'}
       moviesFnc={getPopularMovies}
       showsFnc={getPopularShows}
+      typeOfMedia={'popular'}
     />
   );
 }

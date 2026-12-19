@@ -6,15 +6,16 @@ import ThemeButton from './ThemeButton.jsx';
 import ThemeList from "./ThemeList.jsx";
 import { SunIcon, MoonIcon, SystemSettingsIcon } from "./Icons.jsx";
 
+const themeIcons = Object.freeze({
+  'light': <SunIcon />,
+  'dark': <MoonIcon />,
+  'system': <SystemSettingsIcon />,
+});
+
 // Theme switcher
 export default function ThemeSwitcher() {
   const theme = useSelector(({ appSettings }) => appSettings.theme);
 
-  const themeIcons = {
-    'light': <SunIcon />,
-    'dark': <MoonIcon />,
-    'system': <SystemSettingsIcon />,
-  }
   const themesList = Object.keys(themeIcons);
   
   return (

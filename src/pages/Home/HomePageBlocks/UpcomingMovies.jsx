@@ -8,6 +8,7 @@ export default function UpcomingMovies({}) {
       title={'Upcoming Movies'}
       name={'upcoming main-page__block'}
       moviesFnc={getUpcomingMovies}
+      typeOfMedia={'upcoming'}
     />
   );
 }

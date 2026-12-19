@@ -11,6 +11,7 @@ export default function TopRated({ moviesOrShows }) {
       name={'top-rated main-page__block'}
       moviesFnc={getTopRatedMovies}
       showsFnc={getTopRatedShows}
+      typeOfMedia={'top rated'}
     />
   );
 }

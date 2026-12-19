@@ -7,6 +7,7 @@ export default function ProfileAvatar({hasAvatar, avatar, username}) {
         ? <img 
               src={`https://media.themoviedb.org/t/p/w180_and_h180_face${avatar.tmdb.avatar_path}`}
               fetchPriority="high"
+              loading="eager"
               onDragStart={(e) => e.preventDefault()}
             /> 
             

@@ -1,27 +1,28 @@
 import { useEffect, useState } from "react";
 
 export function useFetch(initialValue, fetchFn, fetchFnArgs = []) {
-  const [isFetching, setIsFetching] = useState(false);
+  const [status, setStatus] = useState('idle');
   const [error, setError] = useState(false);
   const [fetchedData, setFetchedData] = useState(initialValue);
 
   useEffect(() => {
     async function fetchData() {
-      setIsFetching(true);
+      setStatus('loading');
+
       try {
         const data = fetchFnArgs !== null ? await fetchFn(...fetchFnArgs) : await fetchFn();
  
         setFetchedData(data);
+        setStatus('succeeded');
       }
       catch (err) {
         setError({ message: err.message || 'Failed to fetch data.' });
+        setStatus('failed');
       }
-
-      setIsFetching(false);
     }
 
     fetchData();
   }, [fetchFn, ...fetchFnArgs]);
 
-  return { isFetching, error, fetchedData, setFetchedData }
+  return { status, error, fetchedData, setFetchedData }
 }

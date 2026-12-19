@@ -31,6 +31,7 @@ export default function Trending({ moviesOrShows }) {
       moviesFnc={getTrendingMovies}
       showsFnc={getTrendingShows}
       fncArgs={[trendingTimeWindow]}
+      typeOfMedia={'trending'}
     />
   );
 }

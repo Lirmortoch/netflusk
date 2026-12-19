@@ -12,44 +12,28 @@ import { useAppTheme } from './hooks/useAppTheme';
 import useInitSession from './hooks/useInitSession';
 
 import Home from './pages/Home/Home';
-import NotificationWrap from './components/ui/Notification/NotificationWrap';
+
+const NotificationWrap = lazy(() => import('./components/ui/Notification/NotificationWrap'));
 
 const ConfirmAccount = lazy(() => import('./components/AuthComponents/ConfirmAccount'));
 const AuthCallback = lazy(() => import('./components/AuthComponents/AuthCallback'));
-
-// import { handleSetNotification } from './store/notificationReducer';
-// function InProgressRedirect({}) {
-//   const dispatch = useDispatch();
-//   const navigate = useNavigate();
-
-//   useEffect(() => {
-//     dispatch(handleSetNotification({
-//       type: 'in-progress',
-//       title: 'Work in progress',
-//       message: `Work in progress: will be ready as soon as possible!`,
-//       isSet: true,
-//     }));
-
-//     navigate('/', { replace: true });
-//   }, []);
-
-//   return null;
-// }
 
 function App() {
   useAppTheme();
   useInitSession();
 
-  // const moviesOrShows = useSelector(({ appSettings }) => appSettings.moviesOrShows);
-  // useEffect(() => {
-  //   document.body.classList.remove('movies', 'shows');
-  //   document.body.classList.add(moviesOrShows);
-  // }, [moviesOrShows]);
+  const moviesOrShows = useSelector(({ appSettings }) => appSettings.moviesOrShows);
+  useEffect(() => {
+    document.body.classList.remove('movies', 'shows');
+    document.body.classList.add(moviesOrShows);
+  }, [moviesOrShows]);
 
   return (
     <>
       <div className="wrap">
-        <NotificationWrap />
+        <Suspense fallback={<Loader1 />}>
+          <NotificationWrap />
+        </Suspense>
         
         <Header />
 

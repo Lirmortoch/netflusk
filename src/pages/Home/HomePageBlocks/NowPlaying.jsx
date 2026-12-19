@@ -13,6 +13,7 @@ export default function NowPlaying({ moviesOrShows }) {
       name={name}
       moviesFnc={getNowPlayingMovies}
       showsFnc={getOnTheAirTodayShows}
+      typeOfMedia={`${moviesOrShows === 'movies' ? 'now playing' : 'on the air'}`}
     />
   );
 }
