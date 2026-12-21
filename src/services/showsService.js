@@ -145,6 +145,34 @@ const getTrendingShows = async (time_window = 'day') => {
     throw err;
   }
 }
+const getShowsGenres = async () => {
+  try {
+    const url = `${baseUrl}/genre/tv/list`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get shows genres: ${err}`);
+    throw err;
+  }
+}
 
 export {
   getAiringTodayShows,

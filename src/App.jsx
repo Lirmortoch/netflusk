@@ -12,6 +12,7 @@ import { useAppTheme } from './hooks/useAppTheme';
 import useInitSession from './hooks/useInitSession';
 
 import Home from './pages/Home/Home';
+import Discover from './pages/Discover/Discover';
 
 const NotificationWrap = lazy(() => import('./components/ui/Notification/NotificationWrap'));
 
@@ -39,6 +40,12 @@ function App() {
 
         <Routes>
           <Route path='/' element={<Home />} />
+
+          <Route path='/discover' element={
+            <Suspense fallback={<Loader1 />}>
+              <Discover />
+            </Suspense>
+          } />
 
       
           <Route path='/confirm-account/:request_token' element={

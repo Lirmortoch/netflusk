@@ -55,9 +55,9 @@ body.movies {
   --accent-color-3: light-dark(#f7b53b, #417aff);
 }
 body.shows {
-  --accent-color: light-dark(#C44D3F, #4C68D8);
-  --accent-color-2: light-dark(#D96545, #5D7CEB);
-  --accent-color-3: light-dark(#E77E4C, #7191F4);
+  --accent-color: light-dark(#B92E70, #FF4D9A);
+  --accent-color-2: light-dark(#D34773, #FF668D);
+  --accent-color-3: light-dark(#D96A4E, #FF936D);
   
   /* 
     7:
@@ -84,6 +84,11 @@ body.shows {
     --accent-color: light-dark(#147D83, #45C4CC);
     --accent-color-2: light-dark(#198F91, #5BD2C2);
     --accent-color-3: light-dark(#2C9E82, #79D6A6);
+
+    2:
+    --accent-color: light-dark(#C44D3F, #4C68D8);
+    --accent-color-2: light-dark(#D96545, #5D7CEB);
+    --accent-color-3: light-dark(#E77E4C, #7191F4);
   
     1: 
     --accent-color: light-dark(#b031d3, #b24ee9);
@@ -538,9 +543,21 @@ h1, h2, h3, h4, h5, h6 {
   background: linear-gradient(110deg, #351728, #470909 75%); 
 }
 .in-progress {
-  color: #d6c91b; 
-  background: linear-gradient(110deg, #353317, #473309 75%); 
+  color: #e6d94f;
+  background: linear-gradient(110deg, #1a2b22, #2d3b1f 75%);
 }
+/* 
+  1:
+  .in-progress {
+    color: #d6c91b; 
+    background: linear-gradient(110deg, #353317, #473309 75%); 
+  } 
+  3:
+  .in-progress {
+    color: #b8dc45;
+    background: linear-gradient(110deg, #0f2438, #123e63 75%);
+  }
+*/
 .success {
   color: #19c444; 
   background: linear-gradient(110deg, #173521, #09471c 75%);

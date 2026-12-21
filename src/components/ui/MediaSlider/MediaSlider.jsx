@@ -39,7 +39,7 @@ export default function MediaSlider({ name, fetchFnc, fncArgs = [], normalizeFnc
       <MediaSliderError title={title} />
     );
   }
-  else if (isError && blockItems.length === 0) {
+  else if (!isError && blockItems.length === 0) {
     return (
       <p>No content for load!</p>
     );

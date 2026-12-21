@@ -19,7 +19,7 @@ export default function DesktopNavBar({}) {
   return (
     <>
       <Link to={`/`} className="header-nav__links">Home</Link>
-      <Link to={``} className="header-nav__links" onClick={handleInProgress}>Discover</Link>
+      <Link to={`/discover`} className="header-nav__links">Discover</Link>
 
       <Link to={``} className="header-nav__links" onClick={handleInProgress}>Search</Link>
       <Dropdown 

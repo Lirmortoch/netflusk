@@ -32,7 +32,7 @@ export default function MobileNavBar({}) {
               <Link to={`/`} className="header-nav__links" onClick={handleInProgress}>Home</Link>
             </li>
             <li className="link-list__item">
-              <Link to={``} className="header-nav__links" onClick={handleInProgress}>Discover</Link>
+              <Link to={`/discover`} className="header-nav__links">Discover</Link>
             </li>
 
             <li className="link-list__item">
