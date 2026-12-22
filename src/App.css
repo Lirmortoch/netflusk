@@ -487,6 +487,17 @@ h1, h2, h3, h4, h5, h6 {
   animation: loader-1-animation 1s infinite linear;
 }
 
+div.wrap > div.loader-wrap {
+  background-color: rgba(0, 0, 0, 0.55);
+  
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Modals styles */
 .modal {
   position: absolute;
@@ -996,7 +1007,44 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Discover Page Styles */
+.page__cards {
+}
+.movie-show-cards {
+}
+.cards {
+}
+.cards__filter {
+}
+.cards-filters {
+  display: flex;
 
+  flex-flow: row nowrap;
+
+  justify-content: center;
+
+  gap: 1.5em;
+}
+.cards-filters__select {
+}
+.cards-filter {
+  padding: 0.5em 1em;
+  width: max-content;
+}
+.cards-select__option {
+  width: 100%;
+}
+.cards-filter__btn {
+
+}
+.cards-select__option > button {
+  width: 100%;
+
+  display: flex;
+  flex-flow: row nowrap;
+}
+.default-val-color {
+  color: light-dark(#303030, #bbbbbb);;
+}
 
 /* Media Quires */
 @media screen and (max-width: 767px) {

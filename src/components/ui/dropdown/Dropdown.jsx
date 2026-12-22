@@ -6,7 +6,7 @@ import DropdownBtn from './DropdownBtn';
 import DropdownRegularInside from "./DropdownRegularInside";
 import DropdownSmartInside from "./DropdownSmartInside";
 
-export default function Dropdown({ children, dropdownBtn, dropdownType, dropdownStyles = '', dropdownContentStyles = '', isSmart = false, smartOptions = {} }) {
+export default function Dropdown({ children, dropdownBtn, dropdownType, dropdownStyles = '', dropdownContentStyles = '', isSmart = false, smartOptions = {}, dropdownAdditionalProps = {} }) {
   
   const hasArrow = dropdownStyles.includes('dropdown-styles-arrow');
 
@@ -37,6 +37,8 @@ export default function Dropdown({ children, dropdownBtn, dropdownType, dropdown
     content: finalContent,
 
     ...wrapperEvents,
+
+    ...dropdownAdditionalProps
   };
 
   const DropdownInside = isSmart
