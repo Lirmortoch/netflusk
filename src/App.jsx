@@ -32,7 +32,7 @@ function App() {
   return (
     <>
       <div className="wrap">
-        <Suspense fallback={<Loader1 />}>
+        <Suspense>
           <NotificationWrap />
         </Suspense>
         
@@ -47,14 +47,14 @@ function App() {
             </Suspense>
           } />
 
-      
+
           <Route path='/confirm-account/:request_token' element={
-            <Suspense fallback={<Loader1 />}>
+            <Suspense>
               <ConfirmAccount />
             </Suspense>
           } />
           <Route path='/auth/callback' element={
-            <Suspense fallback={<Loader1 />}>
+            <Suspense>
               <AuthCallback />
             </Suspense>
           } />

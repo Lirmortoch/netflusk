@@ -1,9 +1,9 @@
 import { useSelector, useDispatch } from "react-redux";
 
 import { handleCloseNotification } from "../../../store/notificationReducer";
-import Modal from "../Modal/Modal";
 import Notification from "./Notification";
 import useNotification from "./useNotification";
+import { createPortal } from "react-dom";
 
 export default function NotificationWrap({}) {
   const notification = useSelector(({ notification }) => notification);
@@ -11,20 +11,22 @@ export default function NotificationWrap({}) {
 
   const { mounted, visible } = useNotification(notification.isSet, notification);
 
-  const modalClassName=`${visible ? 'open' : 'close'}`;
+  const notificationClassName=`${visible ? 'open' : 'close'}`;
+  const notificationClass = notificationClassName === '' ? 'notification-wrap' : `notification-wrap ${notificationClassName}`;
   
-  return (
-    <Modal 
-      open={mounted} 
-      modalClassName={modalClassName}>
-        {(
-          <Notification
-            title={notification.title}
-            message={notification.message}
-            type={notification.type}
-            closeNotification={() => dispatch(handleCloseNotification())}
-          />
-        )}
-    </Modal>
+  return createPortal(
+    <div className={notificationClass} >
+      { mounted 
+        ? (
+            <Notification
+              title={notification.title}
+              message={notification.message}
+              type={notification.type}
+              closeNotification={() => dispatch(handleCloseNotification())}
+            />
+          )
+        : null}
+    </div>, 
+    document.getElementById('notification')
   );
 }

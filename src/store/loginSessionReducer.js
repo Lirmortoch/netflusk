@@ -73,9 +73,12 @@ const loginSessionSlice = createSlice({
       return {...state, ...payload}
     },
     setLoginError(state, action) {
-      const {loginError, loginStatus} = action.payload;
-      return {...state, loginError, loginStatus}
-
+      const loginError = action.payload;
+      return {...state, loginError}
+    },
+    setLoginStatus(state, action) {
+      const loginStatus = action.payload;
+      return {...state, loginStatus}
     },
     clearSession(state, action) {
       return {
@@ -129,7 +132,7 @@ const loginSessionSlice = createSlice({
   },
 });
 
-export const { seLoginSession, setLoginSessionState, setSessionId, clearSession, setLoginError } = loginSessionSlice.actions;
+export const { seLoginSession, setLoginSessionState, setSessionId, clearSession, setLoginError, setLoginStatus } = loginSessionSlice.actions;
 
 export const handleRestoreSession = () => {
   return async (dispatch) => {

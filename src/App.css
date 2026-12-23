@@ -125,9 +125,6 @@ h1, h2, h3, h4, h5, h6 {
   top: 0;
 }
 
-#modal {
-}
-
 /* Header styles */
 .header {
   display: grid;
@@ -395,17 +392,15 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.875em;
 }
 
-
 /* Profile tools styles */
-.login-btn {
-
-}
-
 .profile-tools__wrap {
   width: fit-content;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.profile-tools__login-btn {
+  padding: 5px;
 }
 .profile-tools-btn, .profile-tools__login-btn {
   transition: all 0.3s ease 0s;
@@ -486,20 +481,39 @@ h1, h2, h3, h4, h5, h6 {
   
   animation: loader-1-animation 1s infinite linear;
 }
-
-div.wrap > div.loader-wrap {
-  background-color: rgba(0, 0, 0, 0.55);
+.loader-wrap {
   
-  width: 100vw;
-  height: 100vh;
+}
 
+/* Modal styles */
+.modal {
+  background-color: #ccc6be;
+  border-radius: 6px;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  padding: 1rem;
+  width: max-content;
+  max-width: 40rem;
+  animation: fade-slide-up 0.3s ease-out forwards;
+}
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.modal.on-middle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.modal.content-center {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Modals styles */
-.modal {
+/* Notification styles */
+.notification-wrap {
   position: absolute;
   z-index: 11;
   left: 100%;
@@ -512,10 +526,10 @@ div.wrap > div.loader-wrap {
 
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
 }
-.modal.open {
+.notification-wrap.open {
   animation: slide-down-fade-in 0.3s ease-out forwards;
 }
-.modal.close {
+.notification-wrap.close {
   animation: slide-up-fade-out 0.3s ease-in forwards;
 }
 
@@ -582,22 +596,22 @@ div.wrap > div.loader-wrap {
 
 }
 
-.modal .error {
+.notification-wrap .error {
   margin: auto;
 }
 
-.modal-actions {
+.notification-wrap-actions {
   display: flex;
   justify-content: flex-end;
   gap: 1em;
 }
 
-.modal-actions .text-button {
+.notification-wrap-actions .text-button {
   color: inherit;
 }
 
-.modal-actions .text-button:hover,
-.modal-actions .text-button:active {
+.notification-wrap-actions .text-button:hover,
+.notification-wrap-actions .text-button:active {
   color: var(--logo-color);
 }
 

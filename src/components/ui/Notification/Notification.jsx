@@ -30,7 +30,7 @@ export default function Notification({ title, message, type, closeNotification }
 
       {message.split('\n').map((item, i) => <p key={i + item.slice(0,2)}>{item}</p>)}
 
-      <div className="modal-actions"><button className="text-button" onClick={closeNotification}>OK</button></div>
+      <div className="notification-wrap-actions"><button className="text-button" onClick={closeNotification}>OK</button></div>
     </div>
   );
 }

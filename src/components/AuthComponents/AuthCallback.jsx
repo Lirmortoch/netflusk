@@ -2,7 +2,8 @@ import { useState, useRef } from 'react';
 import { useDispatch } from "react-redux";
 import { useNavigate } from 'react-router-dom';
 
-import { createSession, getUserData, setLoginError } from '../../store/loginSessionReducer';
+import { createSession, getUserData, setLoginError, setLoginStatus } from '../../store/loginSessionReducer';
+import { handleClearGuestSession, createGuestSession } from '../../store/guestSessionReducer';
 import { handleSetHasAuth } from '../../store/appReducer';
 
 import Modal from '../ui/Modal/Modal';
@@ -71,7 +72,7 @@ export default function AuthCallback({}) {
   }
 
   return (
-    <Modal open={isOpen} modalClassName='loader-modal' >
+    <Modal open={isOpen} modalClassName='loader-modal on-middle content-center' >
       <Loading callback={finishAuth} cleanupFnc={cleanupAuth}>
         <Loader1 />
       </Loading>
