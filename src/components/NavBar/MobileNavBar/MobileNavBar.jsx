@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom";
 import Dropdown from "../../ui/Dropdown/Dropdown"
 
 import { handleSetNotification } from "../../../store/notificationReducer";
 import { useDispatch } from "react-redux";
 
 import MobileMenuIcon from "./MobileMenuIcon";
+import MobileLink from "./MobileLink";
 
 export default function MobileNavBar({}) {
   const dispatch = useDispatch();
@@ -28,16 +28,11 @@ export default function MobileNavBar({}) {
       >
         <ul className="links__list link-list">
           <div className="link-list__wrap">
-            <li className="link-list__item">
-              <Link to={`/`} className="header-nav__links" onClick={handleInProgress}>Home</Link>
-            </li>
-            <li className="link-list__item">
-              <Link to={`/discover`} className="header-nav__links">Discover</Link>
-            </li>
+            <MobileLink to={`/`} onClick={handleInProgress}>Home</MobileLink>
 
-            <li className="link-list__item">
-              <Link to={``} className="header-nav__links" onClick={handleInProgress}>Search</Link>
-            </li>
+            <MobileLink to={`/discover`} >Discover</MobileLink>
+                        
+            <MobileLink to={`/search`} onClick={handleInProgress}>Search</MobileLink>
 
             <li className="link-list__item">
               <Dropdown
@@ -48,9 +43,7 @@ export default function MobileNavBar({}) {
                 >
                   <ul className="links__list link-list">
                     <div className="link-list__wrap">
-                      <li className="link-list__item">
-                        <Link to={``} onClick={handleInProgress}>Popular</Link>
-                      </li>
+                      <MobileLink to={`/people/popular`} onClick={handleInProgress}>Popular</MobileLink>
                     </div>
                   </ul>
               </Dropdown>

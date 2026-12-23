@@ -15,7 +15,7 @@ export default function Filters({}) {
     setType,
     setGenre,
   } = useFilters();
-
+  
   function handleChangeType(e) {
     setType({ val: e.currentTarget.value, text: e.currentTarget.textContent });
   }
@@ -28,30 +28,30 @@ export default function Filters({}) {
         idValue={'type'}
         >
           <>
-            <SelectOption value="discover" onClick={handleChangeType} isCurrent={true}>Discover</SelectOption>
+            <SelectOption value="discover" onClick={handleChangeType} isCurrent={type.val === 'discover'}>Discover</SelectOption>
             
-            <SelectOption value="today-trending" onClick={handleChangeType}>Today's Trending</SelectOption>
+            <SelectOption value="today-trending" onClick={handleChangeType} isCurrent={type.val === 'today-trending'} >Today's Trending</SelectOption>
           
-            <SelectOption value="week-trending" onClick={handleChangeType}>This Week's Trending</SelectOption>
+            <SelectOption value="week-trending" onClick={handleChangeType} isCurrent={type.val === 'week-trending'}>This Week's Trending</SelectOption>
           
-            <SelectOption value="popular" onClick={handleChangeType}>Popular</SelectOption>
+            <SelectOption value="popular" onClick={handleChangeType} isCurrent={type.val === 'popular'}>Popular</SelectOption>
 
             <SelectOption 
                 value={`${moviesOrShows === 'movies' ? 'now-playing' : 'on-the-air'}`}
                 onClick={handleChangeType}
+                isCurrent={type.val === 'now-playing' || type.val === 'on-the-air'}
               >
                 {`${moviesOrShows === 'movies' ? 'Now Playing' : 'On The Air'}`}
             </SelectOption>
             
             { moviesOrShows === 'movies' 
-              ? <SelectOption value="upcoming" onClick={handleChangeType}>Upcoming</SelectOption>
+              ? <SelectOption value="upcoming" onClick={handleChangeType} isCurrent={type.val === 'upcoming'}>Upcoming</SelectOption>
               : null 
             }
 
-            <SelectOption value="top-rated" onClick={handleChangeType}>Top Rated</SelectOption>
+            <SelectOption value="top-rated" onClick={handleChangeType} isCurrent={type.val === 'top-rated'}>Top Rated</SelectOption>
           </>
       </Filter>
-
 
       <Filter
         btn={<FilterBtn text={genre.text} title={'Genre'} defaultVal={ genre.val === null } />}

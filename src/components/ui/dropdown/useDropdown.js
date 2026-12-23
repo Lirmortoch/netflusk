@@ -4,7 +4,7 @@ import useOnClickOutside from "../../../hooks/useOnClickOutside";
 import useDetectDevice from "../../../hooks/useDetectDevice";
 import useAnimation from '../../../hooks/useAnimation';
 
-const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, dropdownStyles, dropdownContentStyles) => {
+const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, dropdownStyles, dropdownContentStyles, dropdownAdditionalProps = {}) => {
   const [show, setShow] = useState(false);
   const [tooClose, setTooClose] = useState({ isTrue: false, direction: '' });
   const [dropdownPosition, setDropdownPosition] = useState(null);
@@ -25,6 +25,9 @@ const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, dropdownS
     let idealLeft = smartOptions.onMiddle
       ? Math.ceil(btnRect.left + btnRect.width / 2 - contentWidth / 2)
       : btnRect.left;
+    let idealTop = smartOptions.moreSpaceToTop?.isTrue
+      ? btnRect.bottom + smartOptions.moreSpaceToTop.val
+      : btnRect.bottom;
 
     const distanceToRight = window.innerWidth - (idealLeft + contentWidth);
     const distanceToLeft = idealLeft;
@@ -36,19 +39,18 @@ const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, dropdownS
       direction = 'right';
       isTrue = true;
     } else if (distanceToLeft < 15) {
-      console.log('here')
       direction = 'left';
       isTrue = true;
     }
     
     let left = idealLeft;
-    let top = btnRect.bottom;
+    let top = idealTop;
 
     if (isTrue) {
-      const buttonsPadding = parseFloat(getComputedStyle(dropdownBtnRef.current).getPropertyValue('padding-right'));
+      const buttonsPaddingToRight = parseFloat(getComputedStyle(dropdownBtnRef.current).getPropertyValue('padding-right'));
 
-      if (direction === 'right') left = btnRect.right - contentWidth - (buttonsPadding / 4);
-      else if (direction === 'left') left = btnRect.left + (buttonsPadding / 4);
+      if (direction === 'right') left = btnRect.right - contentWidth - (buttonsPaddingToRight / 4);
+      else if (direction === 'left') left = btnRect.left + (buttonsPaddingToRight / 4);
     }
 
     setTooClose({ isTrue, direction });
@@ -68,7 +70,18 @@ const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, dropdownS
     }
   }, [mounted]);
 
-  useOnClickOutside([dropdownRef, dropdownBtnRef], () => setShow(false), dropdownType !== 'hover' && show);
+  async function handleDoAdditionalFuncs() {
+    for (const func of dropdownAdditionalProps.additionalFuncs ?? []) {
+      if (typeof func.val === 'function') {
+        func.isAsync ? await func.val() : func.val();
+      }
+    }
+  }
+
+  useOnClickOutside([dropdownRef, dropdownBtnRef], () => {
+    setShow(false);
+    handleDoAdditionalFuncs();
+  }, dropdownType !== 'hover' && show);
 
   const handleToggleDropdown = () => setShow(prevShow => !prevShow);
   const handleOpenDropdown = () => setShow(true);
@@ -78,10 +91,18 @@ const useDropdown = (dropdownType, isSmart = false, smartOptions = {}, dropdownS
   let wrapperEvents = {}
 
   if (device === 'tablet' || device === 'mobile') {
-    buttonEvents = { onClick: handleToggleDropdown }
+    buttonEvents = { onClick: async () => {
+        handleToggleDropdown();
+        handleDoAdditionalFuncs();
+      } 
+    }
   }
   else if (dropdownType === 'click') {
-    buttonEvents = { onClick: handleToggleDropdown }
+    buttonEvents = { onClick: async () => {
+        handleToggleDropdown();
+        handleDoAdditionalFuncs();
+      } 
+    }
   }
   else if (dropdownType === 'hover') {
     wrapperEvents = { onMouseEnter: handleOpenDropdown, onMouseLeave: handleCloseDropdown }

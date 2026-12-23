@@ -27,11 +27,10 @@ export default function MediaSlider({ name, fetchFnc, fncArgs = [], normalizeFnc
   }
   else if (isError) {
     const title = `Couldn't load '${name}' ${moviesOrShows}`;
-
     dispatch(handleSetNotification({
       type: 'error',
       title,
-      message: `${title}: ${blockError}. Try again later.`,
+      message: `${blockError.message}. Try again later.`,
       isSet: true,
     }));
 

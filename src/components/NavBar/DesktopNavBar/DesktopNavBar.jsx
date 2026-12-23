@@ -1,8 +1,8 @@
-import { Link } from "react-router-dom";
-import Dropdown from "../ui/Dropdown/Dropdown";
-
-import { handleSetNotification } from "../../store/notificationReducer";
 import { useDispatch } from "react-redux";
+
+import Dropdown from "../../ui/Dropdown/Dropdown";
+import { handleSetNotification } from "../../../store/notificationReducer";
+import DesktopLink from './DesktopLink';
 
 export default function DesktopNavBar({}) {
   const dispatch = useDispatch();
@@ -18,10 +18,10 @@ export default function DesktopNavBar({}) {
 
   return (
     <>
-      <Link to={`/`} className="header-nav__links">Home</Link>
-      <Link to={`/discover`} className="header-nav__links">Discover</Link>
+      <DesktopLink to={`/`}>Home</DesktopLink>
+      <DesktopLink to={`/discover`}>Discover</DesktopLink>
 
-      <Link to={``} className="header-nav__links" onClick={handleInProgress}>Search</Link>
+      <DesktopLink to={`/search`} onClick={handleInProgress}>Search</DesktopLink>
       <Dropdown 
         dropdownBtn={{text: 'People', classes: "header-nav__links links__button",}}
         dropdownContentStyles="dropdown-styles-1"
@@ -31,7 +31,7 @@ export default function DesktopNavBar({}) {
           <ul className="links__list link-list">
             <div className="link-list__wrap">
               <li className="link-list__item">
-                <Link to={``} onClick={handleInProgress}>Popular</Link>
+                <DesktopLink to={`/people/popular`} onClick={handleInProgress}>Popular</DesktopLink>
               </li>
             </div>
           </ul>

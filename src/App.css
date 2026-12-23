@@ -166,10 +166,14 @@ h1, h2, h3, h4, h5, h6 {
 .header-nav__links {
   color: var(--text-color);
   transition: all 0.3s ease 0s;
-  padding: 4px 0;
+
+  padding: 0.5em 0;
 }
 .header-nav__links:hover {
   opacity: 0.75;
+}
+.header-nav__links.active {
+  color: var(--accent-color-3);
 }
 .links__button {
   font-size: 0.88889em;
@@ -312,6 +316,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .link-list__item > a {
   padding: 2px 5px;
+  color: inherit;
 }
 .link-list__item:hover {
   background-color: var(--hover-color);
@@ -481,8 +486,11 @@ h1, h2, h3, h4, h5, h6 {
   
   animation: loader-1-animation 1s infinite linear;
 }
-.loader-wrap {
-  
+.wrap > .loader-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 /* Modal styles */
@@ -1032,7 +1040,7 @@ h1, h2, h3, h4, h5, h6 {
 .cards-filters {
   display: flex;
 
-  flex-flow: row nowrap;
+  flex-flow: row wrap;
 
   justify-content: center;
 
@@ -1041,20 +1049,94 @@ h1, h2, h3, h4, h5, h6 {
 .cards-filters__select {
 }
 .cards-filter {
-  padding: 0.5em 1em;
+  padding: 0.5em;
   width: max-content;
 }
 .cards-select__option {
   width: 100%;
 }
-.cards-filter__btn {
-
+.select-option__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.cards-select__option > button {
-  width: 100%;
+.select-option__icon svg {
+  width: 1em;
+  height: 1em;
+}
+.cards-filter__btn {
+  width: 350px;
+
+  border-radius: 8px;
+
+  transition: all 0.3s ease 0s;
+
+  display: grid;
+  grid-template-columns: max-content min-content;
+  grid-template-areas: 
+    'title arrow'
+    'value arrow'
+  ;
+  justify-content: space-between;
+  row-gap: 5px;
+
+  padding: 8px 12px;
+  
+  background-color: var(--hover-color);
+}
+
+.cards-filter__btn:hover {
+  background-color: light-dark(rgba(141, 141, 141, 0.25), rgba(201, 201, 201, 0.25));
+}
+
+.cards-filter-btn__title {
+  font-size: 0.875em;
+  color: rgb(202, 202, 202);
+
+  grid-area: title;
+  
+  justify-self: start;
+}
+.cards-filter-btn__caret {
+  align-self: center;
+  justify-self: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  grid-area: arrow;
+
+  transition: all 0.3s ease 0s;
+}
+.cards-filter-btn.active .cards-filter-btn__caret {
+  transform: rotate(180deg);
+}
+
+.cards-filter-btn__caret svg {
+  width: 1em;
+  height: 1em;
+}
+.cards-filter-btn__text {
+  grid-area: value;
+}
+
+.select-option__btn {
+  width: 320px;
+
+  transition: all 0.3s ease 0s;
+
+  border-radius: 5px;
+
+  padding: 5px 8px;
 
   display: flex;
   flex-flow: row nowrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.select-option__btn:hover {
+  background-color: var(--hover-color);
 }
 .default-val-color {
   color: light-dark(#303030, #bbbbbb);;

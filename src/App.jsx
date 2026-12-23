@@ -12,7 +12,10 @@ import { useAppTheme } from './hooks/useAppTheme';
 import useInitSession from './hooks/useInitSession';
 
 import Home from './pages/Home/Home';
-import Discover from './pages/Discover/Discover';
+
+const Discover = lazy(() => import('./pages/Discover/Discover'));
+const Search = lazy(() => import('./pages/Search/Search'));
+const People = lazy(() => import('./pages/People/People'));
 
 const NotificationWrap = lazy(() => import('./components/ui/Notification/NotificationWrap'));
 
@@ -46,7 +49,16 @@ function App() {
               <Discover />
             </Suspense>
           } />
-
+          <Route path='/search' element={
+            <Suspense fallback={<Loader1 />}>
+              <Search />
+            </Suspense>
+          } />
+          <Route path='/people/:filter' element={
+            <Suspense fallback={<Loader1 />}>
+              <People />
+            </Suspense>
+          } />
 
           <Route path='/confirm-account/:request_token' element={
             <Suspense>

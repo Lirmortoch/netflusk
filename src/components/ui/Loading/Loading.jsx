@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 
-export default function Loading({ children, callback, cleanupFnc = undefined }) {
+export default function Loading({ children, callback = undefined, cleanupFnc = undefined }) {
   useEffect(() => {
     async function call() {
-      await callback();
+      await callback?.();
     }
 
     call();

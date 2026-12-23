@@ -1,6 +1,6 @@
 import useMediaQuery from "../../hooks/useMediaQuery.js";
 
-import DesktopNavBar from "./DesktopNavBar.jsx";
+import DesktopNavBar from "./DesktopNavBar/DesktopNavBar.jsx";
 import MobileNavBar from "./MobileNavBar/MobileNavBar.jsx";
 
 export default function NavBar() {

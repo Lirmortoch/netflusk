@@ -23,7 +23,7 @@ export default function Dropdown({ children, dropdownBtn, dropdownType, dropdown
     buttonEvents,
 
     dropdownClass,
-  } = useDropdown(dropdownType, isSmart, smartOptions, dropdownStyles, dropdownContentStyles);
+  } = useDropdown(dropdownType, isSmart, smartOptions, dropdownStyles, dropdownContentStyles, dropdownAdditionalProps);
 
   const finalBtn = <DropdownBtn {...dropdownBtn} buttonRef={dropdownBtnRef} events={buttonEvents} />;
   const finalContent = <DropdownContent open={show} contentRef={dropdownContentRef} hasArrow={hasArrow}>{children}</DropdownContent>;
@@ -38,7 +38,7 @@ export default function Dropdown({ children, dropdownBtn, dropdownType, dropdown
 
     ...wrapperEvents,
 
-    ...dropdownAdditionalProps
+    // ...dropdownAdditionalProps
   };
 
   const DropdownInside = isSmart

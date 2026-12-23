@@ -27,8 +27,8 @@ const useFilters = () => {
         error(err);
         dispatch(handleSetNotification({
           type: 'error',
-          title: 'Can\'t restore session',
-          message: `Can't restore session: ${err.error}`,
+          title: 'Can\'t get genres',
+          message: `${err.error}`,
           isSet: true,
         }));
       }

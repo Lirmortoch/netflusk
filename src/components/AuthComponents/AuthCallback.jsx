@@ -56,7 +56,7 @@ export default function AuthCallback({}) {
       dispatch(handleSetNotification({
         type: 'error',
         title: 'Can\'t auth user',
-        message: `Can't auth user: ${err.error}`,
+        message: `${err.error}`,
         isSet: true,
       }));
 
