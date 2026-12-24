@@ -22,7 +22,7 @@ export default function PageInProgressWithRedirect({ title }) {
 
   return (
     <PageWithSwitcher>
-      <h3>'{title}' page still on progress. You will be redirected to home page after {seconds} second{seconds === 1 ? '' : 's'}</h3>
+      <p>'{title}' page still on progress. You will be redirected to home page after {seconds} second{seconds === 1 ? '' : 's'}</p>
     </PageWithSwitcher>
   );
 }

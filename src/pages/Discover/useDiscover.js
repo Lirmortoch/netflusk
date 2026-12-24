@@ -8,7 +8,7 @@ import { handleSetNotification } from '../../store/notificationReducer';
 import { getMoviesGenres } from '../../services/movieService';
 import { getShowsGenres } from '../../services/showsService';
 
-const useFilters = () => {
+const useDiscover = () => {
   const [page, setPage] = useState(1);
 
   const moviesOrShows = useSelector(({ appSettings }) => appSettings.moviesOrShows);
@@ -63,4 +63,4 @@ const useFilters = () => {
   }
 }
 
-export default useFilters;
+export default useDiscover;

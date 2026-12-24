@@ -1,67 +1,71 @@
-import useFilters from './useFilters';
 import SelectOption from "./Filter/SelectOption";
 import Filter from './Filter/Filter';
 import FilterBtn from './Filter/FilterBtn';
 
-export default function Filters({}) {
-  const {
-    moviesOrShows,
-
-    genres,
-
-    type,
-    genre,
-
-    setType,
-    setGenre,
-  } = useFilters();
-  
+export default function Filters({ moviesOrShows, genres, type, genre, setType, setGenre }) {
   function handleChangeType(e) {
     setType({ val: e.currentTarget.value, text: e.currentTarget.textContent });
+  }
+  function handleChangeGenre(e) {
+    setGenre({ val: e.currentTarget.value, text: e.currentTarget.textContent });
+  }
+  function handleResetFilters() {
+    setType({ val: 'discover', text: 'Discover' });
+    setGenre({ val: null, text: 'Select one of genre' });
   }
 
   return (
     <div className="cards__filter cards-filters">
-      <Filter
-        btn={<FilterBtn text={type.text} title={'Type'} />}
-        filterClassesBtn="cards-filter__btn cards-filter-btn" 
-        idValue={'type'}
+      <div className="cards-filters__wrap">
+        <Filter
+          btn={<FilterBtn text={type.text} title={'Type'} />}
+          filterClassesBtn="cards-filter__btn cards-filter-btn"
+          idValue={'type'}
         >
           <>
             <SelectOption value="discover" onClick={handleChangeType} isCurrent={type.val === 'discover'}>Discover</SelectOption>
-            
+        
             <SelectOption value="today-trending" onClick={handleChangeType} isCurrent={type.val === 'today-trending'} >Today's Trending</SelectOption>
-          
+        
             <SelectOption value="week-trending" onClick={handleChangeType} isCurrent={type.val === 'week-trending'}>This Week's Trending</SelectOption>
-          
+        
             <SelectOption value="popular" onClick={handleChangeType} isCurrent={type.val === 'popular'}>Popular</SelectOption>
-
-            <SelectOption 
-                value={`${moviesOrShows === 'movies' ? 'now-playing' : 'on-the-air'}`}
-                onClick={handleChangeType}
-                isCurrent={type.val === 'now-playing' || type.val === 'on-the-air'}
-              >
-                {`${moviesOrShows === 'movies' ? 'Now Playing' : 'On The Air'}`}
+            <SelectOption
+              value={`${moviesOrShows === 'movies' ? 'now-playing' : 'on-the-air'}`}
+              onClick={handleChangeType}
+              isCurrent={type.val === 'now-playing' || type.val === 'on-the-air'}
+            >
+              {`${moviesOrShows === 'movies' ? 'Now Playing' : 'On The Air'}`}
             </SelectOption>
-            
-            { moviesOrShows === 'movies' 
+        
+            { moviesOrShows === 'movies'
               ? <SelectOption value="upcoming" onClick={handleChangeType} isCurrent={type.val === 'upcoming'}>Upcoming</SelectOption>
-              : null 
+              : null
             }
-
             <SelectOption value="top-rated" onClick={handleChangeType} isCurrent={type.val === 'top-rated'}>Top Rated</SelectOption>
           </>
-      </Filter>
+        </Filter>
+        <Filter
+          btn={<FilterBtn text={genre.text} title={'Genre'} defaultVal={ genre.val === null } />}
+          filterClassesBtn="cards-filter__btn cards-filter-btn"
+          idValue={'genre'}
+          >
+            <>
+              { genres?.genres && (
+                genres?.genres.map(gen => {
+                  const text = gen.name;
+                  const value = gen.name.split(' ').map(item => item.toLowerCase()).join('-');
+        
+                  return <SelectOption key={gen.id} value={value} onClick={handleChangeGenre} isCurrent={genre.val === value}>{text}</SelectOption>
+                })
+              )}
+            </>
+        </Filter>
+      </div>
 
-      <Filter
-        btn={<FilterBtn text={genre.text} title={'Genre'} defaultVal={ genre.val === null } />}
-        filterClassesBtn="cards-filter__btn cards-filter-btn" 
-        idValue={'genre'}
-        >
-          <>
-            
-          </>
-      </Filter>
+      <button className="cards-filters__reset-btn" onClick={handleResetFilters}>
+        Reset Filters
+      </button>
     </div>
   );
 }
