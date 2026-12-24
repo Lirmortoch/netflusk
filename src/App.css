@@ -647,7 +647,7 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0 auto;
 }
 .page > .movie-show-switcher {
-  margin-bottom: 2.25em;
+  margin-bottom: 2em;
 }
 
 /* Movie-Show switcher styles */
@@ -659,9 +659,6 @@ h1, h2, h3, h4, h5, h6 {
   gap: 20px;
 
   position: relative;
-}
-.movie-show-switcher__button {
-  
 }
 .mss-btn__active-highlighter {
   position: absolute;
@@ -679,7 +676,21 @@ h1, h2, h3, h4, h5, h6 {
 .mss-btn {
   transition: all 0.3s ease 0s;
 
-  padding-bottom: 8px;
+  padding-bottom: 12px;
+
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 8px;
+}
+.mss-btn__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mss-btn__icon svg {
+  width: 1em;
+  height: 1em;
 }
 .mss-btn:not(.active):hover {
   opacity: 0.84;

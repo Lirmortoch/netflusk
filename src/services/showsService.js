@@ -173,6 +173,34 @@ const getShowsGenres = async () => {
     throw err;
   }
 }
+const getDiscoverShows = async () => {
+  try {
+    const url = `${baseUrl}/discover/tv`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get 'discover' shows: ${err}`);
+    throw err;
+  }
+}
 
 export {
   getAiringTodayShows,
@@ -182,4 +210,5 @@ export {
 
   getTrendingShows,
   getShowsGenres,
+  getDiscoverShows,
 }

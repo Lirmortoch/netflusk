@@ -8,13 +8,14 @@ export default function Discover({}) {
   const {
     moviesOrShows,
 
+    page,
     genres,
-
     type,
     genre,
 
     setType,
     setGenre,
+    setPage,
   } = useDiscover();
 
   return (

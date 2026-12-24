@@ -25,9 +25,8 @@ export default function Filters({ moviesOrShows, genres, type, genre, setType, s
           <>
             <SelectOption value="discover" onClick={handleChangeType} isCurrent={type.val === 'discover'}>Discover</SelectOption>
         
-            <SelectOption value="today-trending" onClick={handleChangeType} isCurrent={type.val === 'today-trending'} >Today's Trending</SelectOption>
-        
-            <SelectOption value="week-trending" onClick={handleChangeType} isCurrent={type.val === 'week-trending'}>This Week's Trending</SelectOption>
+            {/* <SelectOption value="today-trending" onClick={handleChangeType} isCurrent={type.val === 'today-trending'} >Today's Trending</SelectOption>
+            <SelectOption value="week-trending" onClick={handleChangeType} isCurrent={type.val === 'week-trending'}>This Week's Trending</SelectOption> */}
         
             <SelectOption value="popular" onClick={handleChangeType} isCurrent={type.val === 'popular'}>Popular</SelectOption>
             <SelectOption
@@ -51,12 +50,13 @@ export default function Filters({ moviesOrShows, genres, type, genre, setType, s
           idValue={'genre'}
           >
             <>
-              { genres?.genres && (
-                genres?.genres.map(gen => {
+              { genres && (
+                genres.map(gen => {
                   const text = gen.name;
-                  const value = gen.name.split(' ').map(item => item.toLowerCase()).join('-');
+                  // const id = gen.name.split(' ').map(item => item.toLowerCase()).join('-');
+                  const value = gen.id;
         
-                  return <SelectOption key={gen.id} value={value} onClick={handleChangeGenre} isCurrent={genre.val === value}>{text}</SelectOption>
+                  return <SelectOption key={value} value={value} onClick={handleChangeGenre} isCurrent={Number(genre.val) === Number(value)}>{text}</SelectOption>
                 })
               )}
             </>

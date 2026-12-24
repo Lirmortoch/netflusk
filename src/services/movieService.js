@@ -171,6 +171,34 @@ const getMoviesGenres = async () => {
     throw err;
   }
 }
+const getDiscoverMovies = async (page = 1) => {
+  try {
+    const url = `${baseUrl}/discover/movie?language=en-US&page=${page}`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get 'discover' movies: ${err}`);
+    throw err;
+  }
+}
 
 export {
   getNowPlayingMovies,
@@ -179,4 +207,5 @@ export {
   getUpcomingMovies,
   getTrendingMovies,
   getMoviesGenres,
+  getDiscoverMovies,
 }

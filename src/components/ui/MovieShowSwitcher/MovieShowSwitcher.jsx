@@ -1,6 +1,8 @@
 import MovieShowSwitcherBtn from './MovieShowSwitcherBtn';
 import useMovieShowSwitcher from "./useMovieShowSwitcher";
 
+import { Movie, Show } from '../Icons';
+
 export default function MovieShowSwitcher({}) {
   const {
     moviesOrShows,
@@ -16,6 +18,7 @@ export default function MovieShowSwitcher({}) {
     <div className="movie-show-switcher">
       <MovieShowSwitcherBtn 
         text={'Movies'}
+        icon={<Movie />}
         additionalClasses={`movie${moviesOrShows === 'movies' ? ' active' : ''}`}
          
         value={'movies'} 
@@ -25,6 +28,7 @@ export default function MovieShowSwitcher({}) {
       
       <MovieShowSwitcherBtn 
         text={'TV Series'}
+        icon={<Show />}
         additionalClasses={`show${moviesOrShows === 'shows' ? ' active' : ''}`}
          
         value={'shows'} 
