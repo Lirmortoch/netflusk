@@ -57,9 +57,9 @@ export default function Filters({ moviesOrShows, genres, type, genre, adult, han
           idValue={'adult'}
         >
           <>
-            <SelectOption value="false" onClick={handleChangeAdult} isCurrent={Boolean(adult.val) === false}>No</SelectOption>
+            <SelectOption value="false" onClick={handleChangeAdult} isCurrent={adult.val === 'false'}>No</SelectOption>
         
-            <SelectOption value="true" onClick={handleChangeAdult} isCurrent={Boolean(adult.val) === true}>Yes</SelectOption>
+            <SelectOption value="true" onClick={handleChangeAdult} isCurrent={adult.val === 'true'}>Yes</SelectOption>
           </>
         </Filter>
       </div>

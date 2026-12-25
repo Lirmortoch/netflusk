@@ -51,36 +51,54 @@ const useDiscover = () => {
 
   const [type, setType] = useState({ val: 'discover', text: 'Discover' });
   const [genre, setGenre] = useState({ val: null, text: 'Select one of genre' });
-  const [adult, setAdult] = useState({ val: false, text: 'No' });
-
-  function handleChangeType(e) {
-    setType({ val: e.currentTarget.value, text: e.currentTarget.textContent });
-  }
-  function handleChangeGenre(e) {
-    setGenre({ val: e.currentTarget.value, text: e.currentTarget.textContent });
-  }
-  function handleChangeAdult(e) {
-    setAdult({ val: e.currentTarget.value, text: e.currentTarget.textContent });
-  }
-  function handleResetFilters() {
-    setType({ val: 'discover', text: 'Discover' });
-    setGenre({ val: null, text: 'Select one of genre' });
-    setAdult({val: false, text: 'No' });
-  }
+  const [adult, setAdult] = useState({ val: 'false', text: 'No' });
 
   const {
     status: blockStatus,
     error: blockError,
     fetchedData: blockData,
+    setFetchedData: setBlockData,
   } = useFetch(
     [],
     getFunc(type.val, moviesOrShows),
     [page, genre.val, adult.val],
-    'array'
+    'array',
+    'results',
+    true
   );
+  
+  function handleChangeType(e) {
+    if (e.currentTarget.value === type.val) return;
+    
+    setBlockData([]);
+    setType({ val: e.currentTarget.value, text: e.currentTarget.textContent });
+  }
+  
+  function handleChangeGenre(e) {
+    setBlockData([]);
+    setGenre({ val: e.currentTarget.value, text: e.currentTarget.textContent });
+  }
+
+  function handleChangeAdult(e) {
+    if (e.currentTarget.value === adult.val) return;
+
+    setBlockData([]);
+    setAdult({ val: e.currentTarget.value, text: e.currentTarget.textContent });
+  }
+  function handleResetFilters() {
+    if (type.val === 'discover' && genre.val === null && adult.val === 'false') return;
+
+    setBlockData([]);
+    setType({ val: 'discover', text: 'Discover' });
+    setGenre({ val: null, text: 'Select one of genre' });
+    setAdult({val: 'false', text: 'No' });
+  }
+  function handleSetPage() {
+    setPage((prevPage) => prevPage + 1);
+  }
 
   // useEffect(() => {
-  //   const id = setInterval(() => setPage((p) => p + 1), 15000);
+    //   const id = setInterval(() => setPage((p) => p + 1), 5000);
   //   return () => clearInterval(id);
   // }, []);
 
@@ -102,6 +120,7 @@ const useDiscover = () => {
     handleChangeGenre,
     handleChangeType,
     handleResetFilters,
+    handleSetPage,
 
     blockStatus,
     blockError,

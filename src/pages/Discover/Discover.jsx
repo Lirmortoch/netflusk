@@ -1,4 +1,5 @@
 import PageWithSwitcher from "../../layouts/PageWithSwitcher";
+import Cards from "./Cards/Cards";
 
 import Filters from "./Filters";
 
@@ -8,18 +9,16 @@ export default function Discover({}) {
   const {
     moviesOrShows,
 
-    page,
     genres,
     type,
     genre,
     adult,
 
-    setPage,
-
     handleChangeAdult,
     handleChangeGenre,
     handleChangeType,
     handleResetFilters,
+    handleSetPage,
 
     blockStatus,
     blockError,
@@ -30,6 +29,8 @@ export default function Discover({}) {
     <PageWithSwitcher>
       <section className="page__cards movie-show-cards cards">
         <Filters moviesOrShows={moviesOrShows} genres={genres} type={type} genre={genre} adult={adult} handleChangeAdult={handleChangeAdult} handleChangeGenre={handleChangeGenre} handleChangeType={handleChangeType} handleResetFilters={handleResetFilters} />
+
+        <Cards blockStatus={blockStatus} blockError={blockError} blockData={blockData} />
       </section>
     </PageWithSwitcher>
   );

@@ -1041,7 +1041,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Discover Page Styles */
 .page__cards > :not(:last-child) {
-  margin-bottom: 15px;
+  margin-bottom: 1em;
 }
 .cards-filters, .cards-filters__wrap {
   display: flex;
@@ -1178,6 +1178,15 @@ h1, h2, h3, h4, h5, h6 {
 .default-val-color {
   color: light-dark(#808080, #a0a0a0);;
 }
+
+/* Discover Cards Wrap Styles */
+.cards__wrap {
+
+}
+.discover-cards-loader {
+  
+}
+/* Discover Cards Styles */
 
 /* Media Quires */
 @media screen and (max-width: 767px) {

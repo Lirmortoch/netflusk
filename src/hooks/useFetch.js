@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export function useFetch(initialValue, fetchFn, fetchFnArgs = [], setToPrev = false) {
+export function useFetch(initialValue, fetchFn, fetchFnArgs = [], setToPrev = false, saveOnlyThis = false, arrayNeedsDestruction = false) {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState(false);
   const [fetchedData, setFetchedData] = useState(initialValue);
@@ -16,9 +16,15 @@ export function useFetch(initialValue, fetchFn, fetchFnArgs = [], setToPrev = fa
         if (ignore) return;
 
         setFetchedData(prevData => {
+          if (saveOnlyThis !== false) {
+            if (setToPrev === false) return data[saveOnlyThis];  
+            
+            return setToPrev === 'object' ? {...prevData, saveOnlyThis: data[saveOnlyThis]} : arrayNeedsDestruction ? [...prevData, ...data[saveOnlyThis]] : [...prevData, data[saveOnlyThis]];
+          }
+
           if (setToPrev === false) return data;
 
-          return setToPrev === 'object' ? {...prevData, data} : [...prevData, data];
+          return setToPrev === 'object' ? {...prevData, data} : arrayNeedsDestruction ? [...prevData, ...data] : [...prevData, data];
         });
         setStatus('succeeded');
       }
