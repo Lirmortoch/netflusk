@@ -12,16 +12,24 @@ export default function Discover({}) {
     genres,
     type,
     genre,
+    adult,
 
-    setType,
-    setGenre,
     setPage,
+
+    handleChangeAdult,
+    handleChangeGenre,
+    handleChangeType,
+    handleResetFilters,
+
+    blockStatus,
+    blockError,
+    blockData,
   } = useDiscover();
 
   return (
     <PageWithSwitcher>
       <section className="page__cards movie-show-cards cards">
-        <Filters moviesOrShows={moviesOrShows} genres={genres} type={type} genre={genre} setType={setType} setGenre={setGenre} />
+        <Filters moviesOrShows={moviesOrShows} genres={genres} type={type} genre={genre} adult={adult} handleChangeAdult={handleChangeAdult} handleChangeGenre={handleChangeGenre} handleChangeType={handleChangeType} handleResetFilters={handleResetFilters} />
       </section>
     </PageWithSwitcher>
   );

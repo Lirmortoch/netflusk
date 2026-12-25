@@ -115,8 +115,6 @@ const getTopRatedShows = async (page = 1) => {
     throw err;
   }
 }
-
-
 const getTrendingShows = async (time_window = 'day') => {
   try {
     const url = `${baseUrl}/trending/tv/${time_window}?language=en-US`;
@@ -173,9 +171,9 @@ const getShowsGenres = async () => {
     throw err;
   }
 }
-const getDiscoverShows = async () => {
+const getDiscoverShows = async (page = 1, genre = null, adult = false) => {
   try {
-    const url = `${baseUrl}/discover/tv`;
+    const url = `${baseUrl}/discover/tv?include_adult=${adult}&language=en-US&page=${page}${genre !== null ? `&with_genres=${genre}` : ''}`;
     const options = {
       method: 'GET',
       headers: {
@@ -202,13 +200,130 @@ const getDiscoverShows = async () => {
   }
 }
 
+const getFilteredAiringTodayShowsByGenre = async (page = 1, genre = null, adult = false) => {
+  try {
+    const url = `${baseUrl}/discover/tv?include_adult=${adult}&language=en-US&page=${page}&sort_by=popularity.desc&air_date.lte={max_date}&air_date.gte={min_date}${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get 'airing today' shows: ${err}`);
+    throw err;
+  }
+}
+const getFilteredOnTheAirShowsByGenre = async (page = 1, genre = null, adult = false) => {
+  try {
+    const url = `${baseUrl}/discover/tv?include_adult=${adult}&language=en-US&page=${page}&sort_by=popularity.desc&air_date.lte={max_date}&air_date.gte={min_date}${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get 'on the air' shows: ${err}`);
+    throw err;
+  }
+}
+const getFilteredPopularShowsByGenre = async (page = 1, genre = null, adult = false) => {
+  try {
+    const url = `${baseUrl}/discover/tv?include_adult=${adult}&language=en-US&page=${page}&sort_by=popularity.desc${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get 'popular' shows: ${err}`);
+    throw err;
+  }
+}
+const getFilteredTopRatedShowsByGenre = async (page = 1, genre = null, adult = false) => {
+  try {
+    const url = `${baseUrl}/discover/tv?include_adult=${adult}&language=en-US&page=${page}&sort_by=vote_average.desc&vote_count.gte=200${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get 'top rated' shows: ${err}`);
+    throw err;
+  }
+}
+
 export {
   getAiringTodayShows,
   getOnTheAirTodayShows,
   getPopularShows,
   getTopRatedShows,
-
   getTrendingShows,
   getShowsGenres,
   getDiscoverShows,
+
+  getFilteredAiringTodayShowsByGenre,
+  getFilteredOnTheAirShowsByGenre,
+  getFilteredPopularShowsByGenre,
+  getFilteredTopRatedShowsByGenre,
 }

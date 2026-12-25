@@ -1040,13 +1040,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Discover Page Styles */
-.page__cards {
-}
-.movie-show-cards {
-}
-.cards {
-}
-.cards__filter {
+.page__cards > :not(:last-child) {
+  margin-bottom: 15px;
 }
 .cards-filters, .cards-filters__wrap {
   display: flex;
@@ -1080,13 +1075,12 @@ h1, h2, h3, h4, h5, h6 {
 .cards-filters__reset-btn:hover {
   background-color: var(--hover-color);
 }
-.cards-filters__select {
-}
+
 .cards-filter {
   padding: 0.5em;
 
   width: max-content;
-  max-height: 50cqh;
+  max-height: 45cqh;
 
   overflow-y: auto;
   scrollbar-width: none;
@@ -1161,6 +1155,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .cards-filter-btn__text {
   grid-area: value;
+  text-align: start;
 }
 
 .select-option__btn {

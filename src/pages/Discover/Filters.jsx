@@ -2,18 +2,7 @@ import SelectOption from "./Filter/SelectOption";
 import Filter from './Filter/Filter';
 import FilterBtn from './Filter/FilterBtn';
 
-export default function Filters({ moviesOrShows, genres, type, genre, setType, setGenre }) {
-  function handleChangeType(e) {
-    setType({ val: e.currentTarget.value, text: e.currentTarget.textContent });
-  }
-  function handleChangeGenre(e) {
-    setGenre({ val: e.currentTarget.value, text: e.currentTarget.textContent });
-  }
-  function handleResetFilters() {
-    setType({ val: 'discover', text: 'Discover' });
-    setGenre({ val: null, text: 'Select one of genre' });
-  }
-
+export default function Filters({ moviesOrShows, genres, type, genre, adult, handleChangeAdult, handleChangeGenre, handleChangeType, handleResetFilters, }) {
   return (
     <div className="cards__filter cards-filters">
       <div className="cards-filters__wrap">
@@ -39,11 +28,12 @@ export default function Filters({ moviesOrShows, genres, type, genre, setType, s
         
             { moviesOrShows === 'movies'
               ? <SelectOption value="upcoming" onClick={handleChangeType} isCurrent={type.val === 'upcoming'}>Upcoming</SelectOption>
-              : null
+              : <SelectOption value="airing-today" onClick={handleChangeType} isCurrent={type.val === 'airing-today'}>Airing Today</SelectOption>
             }
             <SelectOption value="top-rated" onClick={handleChangeType} isCurrent={type.val === 'top-rated'}>Top Rated</SelectOption>
           </>
         </Filter>
+        
         <Filter
           btn={<FilterBtn text={genre.text} title={'Genre'} defaultVal={ genre.val === null } />}
           filterClassesBtn="cards-filter__btn cards-filter-btn"
@@ -53,13 +43,24 @@ export default function Filters({ moviesOrShows, genres, type, genre, setType, s
               { genres && (
                 genres.map(gen => {
                   const text = gen.name;
-                  // const id = gen.name.split(' ').map(item => item.toLowerCase()).join('-');
                   const value = gen.id;
-        
+
                   return <SelectOption key={value} value={value} onClick={handleChangeGenre} isCurrent={Number(genre.val) === Number(value)}>{text}</SelectOption>
                 })
               )}
             </>
+        </Filter>
+
+        <Filter
+          btn={<FilterBtn text={adult.text} title={'Adult'} />}
+          filterClassesBtn="cards-filter__btn cards-filter-btn"
+          idValue={'adult'}
+        >
+          <>
+            <SelectOption value="false" onClick={handleChangeAdult} isCurrent={Boolean(adult.val) === false}>No</SelectOption>
+        
+            <SelectOption value="true" onClick={handleChangeAdult} isCurrent={Boolean(adult.val) === true}>Yes</SelectOption>
+          </>
         </Filter>
       </div>
 

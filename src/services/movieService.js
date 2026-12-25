@@ -171,9 +171,9 @@ const getMoviesGenres = async () => {
     throw err;
   }
 }
-const getDiscoverMovies = async (page = 1) => {
+const getDiscoverMovies = async (page = 1, genre = null, adult = false) => {
   try {
-    const url = `${baseUrl}/discover/movie?language=en-US&page=${page}`;
+    const url = `${baseUrl}/discover/movie?include_adult=${adult}&language=en-US&page=${page}${genre !== null ? `&with_genres=${genre}` : ''}`;
     const options = {
       method: 'GET',
       headers: {
@@ -200,6 +200,119 @@ const getDiscoverMovies = async (page = 1) => {
   }
 }
 
+const getFilteredNowPlayingMoviesByGenre = async (page = 1, genre = null, adult = false) => {
+  try {
+    const url = `${baseUrl}/discover/movie?include_adult=${adult}&include_video=false&language=en-US&page=${page}&sort_by=popularity.desc&with_release_type=2|3&release_date.gte={min_date}&release_date.lte={max_date}${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get 'now playing' movies: ${err}`);
+    throw err;
+  }
+}
+const getFilteredPopularMoviesByGenre = async (page = 1, genre = null, adult = false) => {
+  try {
+    const url = `${baseUrl}/discover/movie?include_adult=${adult}&include_video=false&language=en-US&page=${page}&sort_by=popularity.desc${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get 'popular' movies: ${err}`);
+    throw err;
+  }
+}
+const getFilteredTopRatedMoviesByGenre = async (page = 1, genre = null, adult = false) => {
+  try {
+    const url = `${baseUrl}/discover/movie?include_adult=${adult}&include_video=false&language=en-US&page=${page}&sort_by=vote_average.desc&vote_count.gte=200${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get 'top rated' movies: ${err}`);
+    throw err;
+  }
+}
+const getFilteredUpcomingMoviesByGenre = async (page = 1, genre = null, adult = false) => {
+  try {
+    const url = `${baseUrl}/discover/movie?include_adult=${adult}&include_video=false&language=en-US&page=${page}&sort_by=popularity.desc&with_release_type=2|3&release_date.gte={min_date}&release_date.lte={max_date}${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json', 
+        'content-type': 'application/json',
+        Authorization: `Bearer ${API_READ_ACCESS_TOKEN}`,
+      },
+    }
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => null);
+      throw new Error(errorData?.status_message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  }
+  catch (err) {
+    error(`Can't get 'upcoming' movies: ${err}`);
+    throw err;
+  }
+}
+
 export {
   getNowPlayingMovies,
   getPopularMovies,
@@ -208,4 +321,9 @@ export {
   getTrendingMovies,
   getMoviesGenres,
   getDiscoverMovies,
+
+  getFilteredNowPlayingMoviesByGenre,
+  getFilteredPopularMoviesByGenre,
+  getFilteredTopRatedMoviesByGenre,
+  getFilteredUpcomingMoviesByGenre,
 }
