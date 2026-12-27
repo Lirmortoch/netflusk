@@ -1178,6 +1178,12 @@ h1, h2, h3, h4, h5, h6 {
 .default-val-color {
   color: light-dark(#808080, #a0a0a0);;
 }
+.genres-loader .loader-elem {
+  background-color: transparent;
+}
+.genres-error {
+  color: #d61b1b;
+}
 
 /* Discover Cards Wrap Styles */
 .cards__wrap {

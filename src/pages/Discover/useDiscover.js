@@ -23,29 +23,16 @@ const useDiscover = () => {
   const [page, setPage] = useState(1);
 
   const moviesOrShows = useSelector(({ appSettings }) => appSettings.moviesOrShows);
-  const dispatch = useDispatch();
-  const [genres, setGenres] = useState(null);
+  // const dispatch = useDispatch();
+
+  const genresFnc = moviesOrShows === 'movies' ? getMoviesGenres : getShowsGenres;
+  const {
+    status: genresStatus,
+    error: genresError,
+    fetchedData: genres,
+  } = useFetch(null, genresFnc, [], false, 'genres');
 
   useEffect(() => {
-    async function loadGenres() {
-      try {
-        const fnc = moviesOrShows === 'movies' ? getMoviesGenres : getShowsGenres;
-
-        const { genres } = await fnc();
-        setGenres(genres);
-      }
-      catch(err) {
-        error(err);
-        dispatch(handleSetNotification({
-          type: 'error',
-          title: 'Can\'t get genres',
-          message: `${err.error}`,
-          isSet: true,
-        }));
-      }
-    }
-
-    loadGenres();
     handleResetFilters();
   }, [moviesOrShows]);
 
@@ -75,6 +62,8 @@ const useDiscover = () => {
   }
   
   function handleChangeGenre(e) {
+    if (e.currentTarget.value === genre.val) return;
+
     setBlockData([]);
     setGenre({ val: e.currentTarget.value, text: e.currentTarget.textContent });
   }
@@ -86,7 +75,7 @@ const useDiscover = () => {
     setAdult({ val: e.currentTarget.value, text: e.currentTarget.textContent });
   }
   function handleResetFilters() {
-    if (type.val === 'discover' && genre.val === null && adult.val === 'false') return;
+    // if (type.val === 'discover' && genre.val === null && adult.val === 'false') return;
 
     setBlockData([]);
     setType({ val: 'discover', text: 'Discover' });
@@ -106,7 +95,11 @@ const useDiscover = () => {
     moviesOrShows,
 
     page,
+
     genres,
+    genresError,
+    genresStatus,
+
     type,
     genre,
     adult,

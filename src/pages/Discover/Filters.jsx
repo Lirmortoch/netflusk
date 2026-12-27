@@ -1,8 +1,9 @@
 import SelectOption from "./Filter/SelectOption";
 import Filter from './Filter/Filter';
 import FilterBtn from './Filter/FilterBtn';
+import Genres from "./Genres/Genres";
 
-export default function Filters({ moviesOrShows, genres, type, genre, adult, handleChangeAdult, handleChangeGenre, handleChangeType, handleResetFilters, }) {
+export default function Filters({ moviesOrShows, genres, type, genre, adult, handleChangeAdult, handleChangeGenre, handleChangeType, handleResetFilters, genresError, genresStatus, }) {
   return (
     <div className="cards__filter cards-filters">
       <div className="cards-filters__wrap">
@@ -39,16 +40,7 @@ export default function Filters({ moviesOrShows, genres, type, genre, adult, han
           filterClassesBtn="cards-filter__btn cards-filter-btn"
           idValue={'genre'}
           >
-            <>
-              { genres && (
-                genres.map(gen => {
-                  const text = gen.name;
-                  const value = gen.id;
-
-                  return <SelectOption key={value} value={value} onClick={handleChangeGenre} isCurrent={Number(genre.val) === Number(value)}>{text}</SelectOption>
-                })
-              )}
-            </>
+            <Genres genres={genres} genresError={genresError} genresStatus={genresStatus} genre={genre} handleChangeGenre={handleChangeGenre} />
         </Filter>
 
         <Filter
