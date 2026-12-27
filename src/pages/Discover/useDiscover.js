@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
 import { useFetch } from "../../hooks/useFetch";
@@ -23,6 +23,7 @@ const useDiscover = () => {
   const [page, setPage] = useState(1);
 
   const moviesOrShows = useSelector(({ appSettings }) => appSettings.moviesOrShows);
+  const mode = useRef(moviesOrShows);
   // const dispatch = useDispatch();
 
   const genresFnc = moviesOrShows === 'movies' ? getMoviesGenres : getShowsGenres;
@@ -75,12 +76,14 @@ const useDiscover = () => {
     setAdult({ val: e.currentTarget.value, text: e.currentTarget.textContent });
   }
   function handleResetFilters() {
-    // if (type.val === 'discover' && genre.val === null && adult.val === 'false') return;
+    if (type.val === 'discover' && genre.val === null && adult.val === 'false' && mode.current === moviesOrShows) return;
 
     setBlockData([]);
     setType({ val: 'discover', text: 'Discover' });
     setGenre({ val: null, text: 'Select one of genre' });
     setAdult({val: 'false', text: 'No' });
+
+    mode.current = moviesOrShows;
   }
   function handleSetPage() {
     setPage((prevPage) => prevPage + 1);

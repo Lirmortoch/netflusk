@@ -1,5 +1,6 @@
 import { error } from '../utils/logger';
 import { API_READ_ACCESS_TOKEN } from '../utils/config';
+import { shiftDays } from '../utils/utils';
 
 const baseUrl = 'https://api.themoviedb.org/3';
 
@@ -202,7 +203,7 @@ const getDiscoverShows = async (page = 1, genre = null, adult = false) => {
 
 const getFilteredAiringTodayShowsByGenre = async (page = 1, genre = null, adult = false) => {
   try {
-    const url = `${baseUrl}/discover/tv?include_adult=${adult}&language=en-US&page=${page}&sort_by=popularity.desc&air_date.lte={max_date}&air_date.gte={min_date}${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const url = `${baseUrl}/discover/tv?include_adult=${adult}&language=en-US&page=${page}&sort_by=popularity.desc&air_date.lte=${shiftDays(0)}&air_date.gte=${shiftDays(0)}${genre !== null ? `&with_genres=${genre}` : ''}`;
     const options = {
       method: 'GET',
       headers: {
@@ -230,7 +231,7 @@ const getFilteredAiringTodayShowsByGenre = async (page = 1, genre = null, adult 
 }
 const getFilteredOnTheAirShowsByGenre = async (page = 1, genre = null, adult = false) => {
   try {
-    const url = `${baseUrl}/discover/tv?include_adult=${adult}&language=en-US&page=${page}&sort_by=popularity.desc&air_date.lte={max_date}&air_date.gte={min_date}${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const url = `${baseUrl}/discover/tv?include_adult=${adult}&language=en-US&page=${page}&sort_by=popularity.desc&air_date.lte=${shiftDays(7)}&air_date.gte=${shiftDays(0)}${genre !== null ? `&with_genres=${genre}` : ''}`;
     const options = {
       method: 'GET',
       headers: {

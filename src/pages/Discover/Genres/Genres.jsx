@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux";
 
-import SelectOption from "../Filter/SelectOption";
+import SelectOption from "../Filters/SelectOption";
 import { handleSetNotification } from "../../../store/notificationReducer";
 import GenresLoader from './GenresLoader';
 import GenresError from "./GenresError";

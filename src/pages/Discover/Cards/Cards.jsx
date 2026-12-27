@@ -1,14 +1,16 @@
 import { useDispatch } from "react-redux";
 import { handleSetNotification } from "../../../store/notificationReducer";
 
+import { normalizeMovie, normalizeShow } from '../../../utils/normalizeData';
+
+import MovieShowCard from "../../../components/ui/MovieShowCard/MovieShowCard";
 import CardsError from "./CardsError";
 import CardsLoader from "./CardsLoader";
 
-export default function Cards({ blockStatus, blockError, blockData, }) {
+export default function Cards({ moviesOrShows, blockStatus, blockError, blockData, }) {
   const dispatch = useDispatch();
 
   const isError = blockError && blockStatus === 'failed';
-  //console.log(blockData);
 
   if (blockStatus === 'idle' || blockStatus === 'loading') {
     return ( <CardsLoader /> );
@@ -27,13 +29,18 @@ export default function Cards({ blockStatus, blockError, blockData, }) {
   }
   else if (!isError && blockData.length === 0) {
     return (
-      <p>No content for load!</p>
+      <p className="cards__no-content">No content for load!</p>
     );
   }
 
+  const normalizeFnc = moviesOrShows === 'movies' ? normalizeMovie : normalizeShow;
+  const cards = blockData.map(normalizeFnc);
+
   return (
-    <div className="cards__wrap">
-      <ul>{blockData.map((item, i) => <li key={item.id}>{i+1}. {item.title || item.name}</li>)}</ul>
-    </div>
+    <ul className="cards__wrap">
+      {
+        cards.map((item) => <MovieShowCard key={item.id} extraClasses={'card-1 card-2'} name={item.name} date={item.date} rating={item.rating} poster_path={item.poster_path} />)
+      }
+    </ul>
   );
 }

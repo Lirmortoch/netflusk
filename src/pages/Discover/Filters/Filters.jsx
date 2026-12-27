@@ -1,7 +1,7 @@
-import SelectOption from "./Filter/SelectOption";
-import Filter from './Filter/Filter';
-import FilterBtn from './Filter/FilterBtn';
-import Genres from "./Genres/Genres";
+import SelectOption from "./SelectOption";
+import Filter from './Filter';
+import FilterBtn from './FilterBtn';
+import Genres from "../Genres/Genres";
 
 export default function Filters({ moviesOrShows, genres, type, genre, adult, handleChangeAdult, handleChangeGenre, handleChangeType, handleResetFilters, genresError, genresStatus, }) {
   return (

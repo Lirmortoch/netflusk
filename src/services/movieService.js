@@ -1,5 +1,6 @@
 import { error } from '../utils/logger';
 import { API_READ_ACCESS_TOKEN } from '../utils/config';
+import { shiftDays } from '../utils/utils';
 
 const baseUrl = 'https://api.themoviedb.org/3';
 
@@ -202,7 +203,7 @@ const getDiscoverMovies = async (page = 1, genre = null, adult = false) => {
 
 const getFilteredNowPlayingMoviesByGenre = async (page = 1, genre = null, adult = false) => {
   try {
-    const url = `${baseUrl}/discover/movie?include_adult=${adult}&include_video=false&language=en-US&page=${page}&sort_by=popularity.desc&with_release_type=2|3&release_date.gte={min_date}&release_date.lte={max_date}${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const url = `${baseUrl}/discover/movie?include_adult=${adult}&include_video=false&language=en-US&page=${page}&sort_by=popularity.desc&with_release_type=2|3&release_date.gte=${shiftDays(-49)}&release_date.lte=${shiftDays(0)}${genre !== null ? `&with_genres=${genre}` : ''}`;
     const options = {
       method: 'GET',
       headers: {
@@ -286,7 +287,7 @@ const getFilteredTopRatedMoviesByGenre = async (page = 1, genre = null, adult = 
 }
 const getFilteredUpcomingMoviesByGenre = async (page = 1, genre = null, adult = false) => {
   try {
-    const url = `${baseUrl}/discover/movie?include_adult=${adult}&include_video=false&language=en-US&page=${page}&sort_by=popularity.desc&with_release_type=2|3&release_date.gte={min_date}&release_date.lte={max_date}${genre !== null ? `&with_genres=${genre}` : ''}`;
+    const url = `${baseUrl}/discover/movie?include_adult=${adult}&include_video=false&language=en-US&page=${page}&sort_by=popularity.desc&with_release_type=2|3&release_date.gte=${shiftDays(1)}&release_date.lte=${shiftDays(21)}${genre !== null ? `&with_genres=${genre}` : ''}`;
     const options = {
       method: 'GET',
       headers: {

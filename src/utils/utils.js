@@ -13,3 +13,10 @@ export function getJSON(key, fallback = null) {
 export function setJSON(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
+
+export const formatDateISO = (d) => d.toISOString().slice(0, 10); 
+export const shiftDays = (days) => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return formatDateISO(d);
+};
