@@ -4,7 +4,7 @@ import { shiftDays } from '../utils/utils';
 
 const baseUrl = 'https://api.themoviedb.org/3';
 
-const getNowPlayingMovies = async (page = 1) => {
+const getNowPlayingMovies = async (page = 1, additionalOptions = {}) => {
   try {
     const url = `${baseUrl}/movie/now_playing?language=en-US&page=${page}`;
     const options = {
@@ -32,7 +32,7 @@ const getNowPlayingMovies = async (page = 1) => {
     throw err;
   }
 }
-const getPopularMovies = async (page = 1) => {
+const getPopularMovies = async (page = 1, additionalOptions = {}) => {
   try {
     const url = `${baseUrl}/movie/popular?language=en-US&page=${page}`;
     const options = {
@@ -60,7 +60,7 @@ const getPopularMovies = async (page = 1) => {
     throw err;
   }
 }
-const getTopRatedMovies = async (page = 1) => {
+const getTopRatedMovies = async (page = 1, additionalOptions = {}) => {
   try {
     const url = `${baseUrl}/movie/top_rated?language=en-US&page=${page}`;
     const options = {
@@ -88,7 +88,7 @@ const getTopRatedMovies = async (page = 1) => {
     throw err;
   }
 }
-const getUpcomingMovies = async (page = 1) => {
+const getUpcomingMovies = async (page = 1, additionalOptions = {}) => {
   try {
     const url = `${baseUrl}/movie/upcoming?language=en-US&page=${page}`;
     const options = {
