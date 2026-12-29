@@ -813,43 +813,43 @@ h1, h2, h3, h4, h5, h6 {
   cursor: grabbing;
 }
 
-.slider-error {
+.block-error {
   padding: 1em;
 }
 
-.slider-error__title {
+.block-error__title {
   margin-bottom: 1.25em;
 }
-.slider-err-title {
+.block-error-title {
   display: flex;
   
   align-items: center;
 
   gap: 5px;
 }
-.slider-err-title__icon {
+.block-error-title__icon {
   display: flex;
 
   align-items: center;
   justify-content: center;
 }
-.slider-err-title__icon > svg {
+.block-error-title__icon > svg {
   display: block;
 
   width: 1.75em;
   height: 1.75em;
 }
-.slider-err-title__text {
+.block-error-title__text {
   font-size: 1.25em;
 }
 
-.slider-error__text {
+.block-error__text {
   margin-bottom: 0.75em;
 }
 
-.slider-error__button {
+.block-error__button {
 }
-.slider-err-btn {
+.block-err-btn {
   display: flex;
   
   align-items: center;
@@ -862,21 +862,21 @@ h1, h2, h3, h4, h5, h6 {
 
   transition: all 0.3s ease 0s;
 }
-.slider-err-btn:hover {
+.block-err-btn:hover {
   color: var(--bg-color);
   background-color: var(--text-color);
 }
-.slider-err-btn:active {
+.block-err-btn:active {
   opacity: 0.75;
 }
 
-.slider-err-btn__icon > svg {
+.block-err-btn__icon > svg {
   display: block;
 
   width: 1em;
   height: 1em;
 }
-.slider-err-btn__text {
+.block-err-btn__text {
   font-size: 1em;
 }
 

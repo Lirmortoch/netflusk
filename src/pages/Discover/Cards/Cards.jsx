@@ -4,7 +4,7 @@ import { handleSetNotification } from "../../../store/notificationReducer";
 import { normalizeMovie, normalizeShow } from '../../../utils/normalizeData';
 
 import MovieShowCard from "../../../components/ui/MovieShowCard/MovieShowCard";
-import CardsError from "./CardsError";
+import ErrorWithReload from '../../../components/ui/ErrorWithReload/ErrorWithReload';
 import CardsLoader from "./CardsLoader";
 
 export default function Cards({ moviesOrShows, blockStatus, blockError, blockData, }) {
@@ -24,7 +24,7 @@ export default function Cards({ moviesOrShows, blockStatus, blockError, blockDat
     }));
 
     return ( 
-      <CardsError />
+      <ErrorWithReload title={`Can't load cards`} additionalClasses={'cards__error'} />
     );
   }
   else if (!isError && blockData.length === 0) {

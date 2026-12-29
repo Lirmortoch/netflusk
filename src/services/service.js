@@ -3,7 +3,7 @@ import { API_READ_ACCESS_TOKEN } from '../utils/config';
 
 const baseUrl = 'https://api.themoviedb.org/3';
 
-export async function req(path, { method = 'GET', params, body, signal, additionalHeaders, } = {} ) {
+export async function apiReq(path, { method = 'GET', params, body, signal, additionalHeaders, } = {} ) {
   try {
     const query = params ? `?${new URLSearchParams(params)}` : '';
     
@@ -32,7 +32,7 @@ export async function req(path, { method = 'GET', params, body, signal, addition
     return data;
   }
   catch (err) {
-    error(`Can't get 'now playing' movies: ${err}`);
+    error(`${err}`);
     throw err;
   }
 }

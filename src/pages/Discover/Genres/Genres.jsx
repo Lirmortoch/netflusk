@@ -5,10 +5,10 @@ import { handleSetNotification } from "../../../store/notificationReducer";
 import GenresLoader from './GenresLoader';
 import GenresError from "./GenresError";
 
-export default function Genres({ genres, genresError, genresStatus, handleChangeGenre, genre }) {
+export default function Genres({ genres, genresError, genresStatus, handleChangeGenre, newGenres }) {
   const dispatch = useDispatch();
   const isError = genresError && genresStatus === 'failed';
-
+ 
   if (genresStatus === 'idle' || genres === 'loading') {
     return ( <GenresLoader/> );
   }
@@ -31,7 +31,7 @@ export default function Genres({ genres, genresError, genresStatus, handleChange
       const text = gen.name;
       const value = gen.id;
 
-      return <SelectOption key={value} value={value} onClick={handleChangeGenre} isCurrent={Number(genre.val) === Number(value)}>{text}</SelectOption>
+      return <SelectOption key={value} value={value} onClick={handleChangeGenre} isCurrent={newGenres?.includes(value)}>{text}</SelectOption>
     })
   );
 }

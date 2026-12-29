@@ -4,7 +4,7 @@ import { useFetch } from "../../../hooks/useFetch";
 import PageSlider from "./PageSlider";
 
 import { handleSetNotification } from "../../../store/notificationReducer";
-import MediaSliderError from "./MediaSliderError";
+import ErrorWithReload from "../ErrorWithReload/ErrorWithReload";
 
 export default function MediaSlider({ name, fetchFnc, fncArgs = [], normalizeFnc, sliderClasses = undefined, Card, Loader }) {
   const {
@@ -35,7 +35,7 @@ export default function MediaSlider({ name, fetchFnc, fncArgs = [], normalizeFnc
     }));
 
     return ( 
-      <MediaSliderError title={title} />
+      <ErrorWithReload title={title} additionalClasses={'slider__error'} />
     );
   }
   else if (!isError && blockItems.length === 0) {

@@ -26,11 +26,11 @@ const useDiscover = () => {
 
   const t = searchParams.get('type');
   const a = searchParams.get('include_adult');
+  const g = searchParams.get('with_genres');
 
   const newType = t === null ? 'discover' : t;
   const newAdult = a === null ? 'false' : a;
-  const newGenres = searchParams.get('with_genres');
-  console.log(newType, newAdult, newGenres);
+  const newGenres = g === null ? '' : g;
 
   const moviesOrShows = useSelector(({ appSettings }) => appSettings.moviesOrShows);
   const mode = useRef(moviesOrShows);
@@ -47,10 +47,9 @@ const useDiscover = () => {
     handleResetFilters();
   }, [moviesOrShows]);
 
-
-  const [type, setType] = useState({ val: 'discover', text: 'Discover' });
-  const [genre, setGenre] = useState({ val: null, text: 'Select genres' });
-  const [adult, setAdult] = useState({ val: 'false', text: 'No' });
+  const [typeText, setTypeText] = useState('Discover');
+  const [genreText, setGenreText] = useState([]);
+  const [adultText, setAdultText] = useState('No');
 
   const {
     status: blockStatus,
@@ -67,17 +66,20 @@ const useDiscover = () => {
   );
   
   function handleChangeType(e) {
-    if (e.currentTarget.value === type.val) return;
+    const value = e.currentTarget.value;
+    const text = e.currentTarget.textContent;
+
+    if (value === newType) return;
     
     setBlockData([]);
-    setType({ val: e.currentTarget.value, text: e.currentTarget.textContent });
+    setTypeText(text);
 
     setSearchParams((prevSearchParams) => {
-      if (e.currentTarget.value === 'discover') {
+      if (value === 'discover') {
         prevSearchParams.delete('type');
       }
       else {
-        prevSearchParams.set('type', e.currentTarget.value);
+        prevSearchParams.set('type', value);
       }
 
       return prevSearchParams;
@@ -86,19 +88,23 @@ const useDiscover = () => {
   
   function handleChangeGenre(e) {
     const value = e.currentTarget.value;
-    // if (value === genre.val) return;
-
-    if (type.val !== 'discover') {
-      setType({ val: 'discover', text: 'Discover' });
-      searchParams.delete('type');
-    }
+    const text = e.currentTarget.textContent;
 
     setBlockData([]);
-    setGenre({ val: e.currentTarget.value, text: e.currentTarget.textContent });
+
+    setGenreText(prevGenreText => {
+      if (prevGenreText.includes(text)) return prevGenreText.filter(item => item !== text);
+      return prevGenreText.concat(text);
+    });
+
+    if (g === value) {
+      setSearchParams(undefined, { replace: true });
+      return;
+    }
 
     setSearchParams((prevSearchParams) => {
-      const temp = prevSearchParams.getAll('with_genres')[0];
-      const prevParamGenres = temp === undefined ? [] : temp;
+      const temp = prevSearchParams.get('with_genres');
+      const prevParamGenres = temp === null ? [] : temp;
 
       const newParamGenres = prevParamGenres.includes(value) ? prevParamGenres.split(',').filter(item => item !== value) : prevParamGenres.concat(`${prevParamGenres.length !== 0 ? ',' : ''}${value}`);
       
@@ -108,17 +114,20 @@ const useDiscover = () => {
   }
 
   function handleChangeAdult(e) {
-    if (e.currentTarget.value === adult.val) return;
+    const value = e.currentTarget.value;
+    const text = e.currentTarget.textContent;
+
+    if (value === newAdult) return;
 
     setBlockData([]);
-    setAdult({ val: e.currentTarget.value, text: e.currentTarget.textContent });
+    setAdultText(text);
 
     setSearchParams((prevSearchParams) => {
-      if (e.currentTarget.value === 'false') {
+      if (value === 'false') {
         prevSearchParams.delete('include_adult');
       }
       else {
-        prevSearchParams.set('include_adult', e.currentTarget.value);
+        prevSearchParams.set('include_adult', value);
       }
 
       return prevSearchParams;
@@ -126,12 +135,12 @@ const useDiscover = () => {
   }
 
   function handleResetFilters() {
-    if (type.val === 'discover' && genre.val === null && adult.val === 'false' && mode.current === moviesOrShows) return;
+    if (newType === 'discover' && newGenres === '' && newAdult === 'false' && mode.current === moviesOrShows) return;
 
     setBlockData([]);
-    setType({ val: 'discover', text: 'Discover' });
-    setGenre({ val: null, text: 'Select one of genre' });
-    setAdult({val: 'false', text: 'No' });
+    setTypeText('Discover');
+    setGenreText([]);
+    setAdultText('No');
 
     searchParams.delete('type');
     searchParams.delete('with_genres');
@@ -158,14 +167,18 @@ const useDiscover = () => {
     genresError,
     genresStatus,
 
-    type,
-    genre,
-    adult,
+    typeText,
+    genreText,
+    adultText,
+
+    newType,
+    newGenres,
+    newAdult,
    
-    setType,
-    setGenre,
+    setTypeText,
+    setGenreText,
     setPage,
-    setAdult,
+    setAdultText,
 
     handleChangeAdult,
     handleChangeGenre,

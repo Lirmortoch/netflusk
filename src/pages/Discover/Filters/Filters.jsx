@@ -1,57 +1,133 @@
 import SelectOption from "./SelectOption";
-import Filter from './Filter';
-import FilterBtn from './FilterBtn';
+import Filter from "./Filter";
+import FilterBtn from "./FilterBtn";
 import Genres from "../Genres/Genres";
 
-export default function Filters({ moviesOrShows, genres, type, genre, adult, handleChangeAdult, handleChangeGenre, handleChangeType, handleResetFilters, genresError, genresStatus, }) {
+export default function Filters({
+  moviesOrShows,
+
+  typeText,
+  genreText,
+  adultText,
+
+  newType,
+  newGenres,
+  newAdult,
+
+  handleChangeAdult,
+  handleChangeGenre,
+  handleChangeType,
+  handleResetFilters,
+
+  genres,
+  genresError,
+  genresStatus,
+}) {
   return (
     <div className="cards__filter cards-filters">
       <div className="cards-filters__wrap">
         <Filter
-          btn={<FilterBtn text={type.text} title={'Type'} />}
+          btn={<FilterBtn text={typeText} title={"Type"} />}
           filterClassesBtn="cards-filter__btn cards-filter-btn"
-          idValue={'type'}
+          idValue="type"
         >
           <>
-            <SelectOption value="discover" onClick={handleChangeType} isCurrent={type.val === 'discover'}>Discover</SelectOption>
-        
+            <SelectOption
+              value="discover"
+              isCurrent={newType === 'discover'}
+              onClick={handleChangeType}
+            >
+              Discover
+            </SelectOption>
+
             {/* <SelectOption value="today-trending" onClick={handleChangeType} isCurrent={type.val === 'today-trending'} >Today's Trending</SelectOption>
             <SelectOption value="week-trending" onClick={handleChangeType} isCurrent={type.val === 'week-trending'}>This Week's Trending</SelectOption> */}
-        
-            <SelectOption value="popular" onClick={handleChangeType} isCurrent={type.val === 'popular'}>Popular</SelectOption>
+
             <SelectOption
-              value={`${moviesOrShows === 'movies' ? 'now-playing' : 'on-the-air'}`}
+              value="popular"
               onClick={handleChangeType}
-              isCurrent={type.val === 'now-playing' || type.val === 'on-the-air'}
+              isCurrent={newType === 'popular'}
             >
-              {`${moviesOrShows === 'movies' ? 'Now Playing' : 'On The Air'}`}
+              Popular
             </SelectOption>
-        
-            { moviesOrShows === 'movies'
-              ? <SelectOption value="upcoming" onClick={handleChangeType} isCurrent={type.val === 'upcoming'}>Upcoming</SelectOption>
-              : <SelectOption value="airing-today" onClick={handleChangeType} isCurrent={type.val === 'airing-today'}>Airing Today</SelectOption>
-            }
-            <SelectOption value="top-rated" onClick={handleChangeType} isCurrent={type.val === 'top-rated'}>Top Rated</SelectOption>
+            <SelectOption
+              value={`${moviesOrShows === "movies" ? "now-playing" : "on-the-air"}`}
+              onClick={handleChangeType}
+              isCurrent={newType === "now-playing" || newType === "on-the-air"}
+            >
+              {`${moviesOrShows === "movies" ? "Now Playing" : "On The Air"}`}
+            </SelectOption>
+
+            {moviesOrShows === "movies" ? (
+              <SelectOption
+                value="upcoming"
+                onClick={handleChangeType}
+                isCurrent={newType === 'upcoming'}
+              >
+                Upcoming
+              </SelectOption>
+            ) : (
+              <SelectOption
+                value="airing-today"
+                onClick={handleChangeType}
+                isCurrent={newType === "airing-today"}
+              >
+                Airing Today
+              </SelectOption>
+            )}
+            <SelectOption
+              value="top-rated"
+              onClick={handleChangeType}
+              isCurrent={newType === "top-rated"}
+            >
+              Top Rated
+            </SelectOption>
           </>
-        </Filter>
-        
-        <Filter
-          btn={<FilterBtn text={genre.text} title={'Genre'} defaultVal={ genre.val === null } />}
-          filterClassesBtn="cards-filter__btn cards-filter-btn"
-          idValue={'genre'}
-          >
-            <Genres genres={genres} genresError={genresError} genresStatus={genresStatus} genre={genre} handleChangeGenre={handleChangeGenre} />
         </Filter>
 
         <Filter
-          btn={<FilterBtn text={adult.text} title={'Adult'} />}
+          btn={
+            <FilterBtn
+              text={genreText.length === 0 ? 'Select genres' : genreText.join(', ')}
+              title={"Genres"}
+              defaultVal={newGenres === ''}
+            />
+          }
           filterClassesBtn="cards-filter__btn cards-filter-btn"
-          idValue={'adult'}
+          idValue={"genre"}
+        >
+          <Genres
+            genres={genres}
+            genresError={genresError}
+            genresStatus={genresStatus}
+
+            newGenres={newGenres}
+
+            handleChangeGenre={handleChangeGenre}
+          />
+        </Filter>
+
+        <Filter
+          btn={<FilterBtn text={adultText} title={"Adult"} />}
+          filterClassesBtn="cards-filter__btn cards-filter-btn"
+          idValue={"adult"}
         >
           <>
-            <SelectOption value="false" onClick={handleChangeAdult} isCurrent={adult.val === 'false'}>No</SelectOption>
-        
-            <SelectOption value="true" onClick={handleChangeAdult} isCurrent={adult.val === 'true'}>Yes</SelectOption>
+            <SelectOption
+              value="false"
+              onClick={handleChangeAdult}
+              isCurrent={newAdult === "false"}
+            >
+              No
+            </SelectOption>
+
+            <SelectOption
+              value="true"
+              onClick={handleChangeAdult}
+              isCurrent={newAdult === "true"}
+            >
+              Yes
+            </SelectOption>
           </>
         </Filter>
       </div>
