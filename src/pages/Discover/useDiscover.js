@@ -1,10 +1,9 @@
-import { useState, useEffect, useRef } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 
 import { useFetch } from "../../hooks/useFetch";
-import { error } from "../../utils/logger";
-import { handleSetNotification } from '../../store/notificationReducer';
+import { dateRanges } from "../../utils/utils";
 
 import { getDiscoverMovies, getFilteredNowPlayingMoviesByGenre, getFilteredPopularMoviesByGenre, getFilteredTopRatedMoviesByGenre, getFilteredUpcomingMoviesByGenre, getMoviesGenres } from '../../services/movieService';
 import { getDiscoverShows, getFilteredAiringTodayShowsByGenre, getFilteredOnTheAirShowsByGenre, getFilteredPopularShowsByGenre, getFilteredTopRatedShowsByGenre, getShowsGenres } from '../../services/showsService';
@@ -34,7 +33,6 @@ const useDiscover = () => {
 
   const moviesOrShows = useSelector(({ appSettings }) => appSettings.moviesOrShows);
   const mode = useRef(moviesOrShows);
-  // const dispatch = useDispatch();
 
   const genresFnc = moviesOrShows === 'movies' ? getMoviesGenres : getShowsGenres;
   const {
@@ -51,6 +49,23 @@ const useDiscover = () => {
   const [genreText, setGenreText] = useState([]);
   const [adultText, setAdultText] = useState('No');
 
+  const query = useMemo(() => {
+    const params = new URLSearchParams({
+      include_adult: newAdult,
+      include_video: false,
+      language: 'en-US',
+      page,
+    });
+    if (g !== null) params.set('with_genres', g);
+    if (['now-playing', 'on-the-air', 'airing-today', 'upcoming'].includes(t)) {
+      const { min, max } = dateRanges[t]();
+      params.set('release_date.gte', min);
+      params.set('release_date.lte', max);
+    }
+
+    return params.toString();
+  }, [page, newAdult, g, t]);
+
   const {
     status: blockStatus,
     error: blockError,
@@ -59,7 +74,7 @@ const useDiscover = () => {
   } = useFetch(
     [],
     getFunc(newType, moviesOrShows),
-    [page, newGenres, newAdult],
+    [query],
     'array',
     'results',
     true
@@ -97,10 +112,10 @@ const useDiscover = () => {
       return prevGenreText.concat(text);
     });
 
-    if (g === value) {
-      setSearchParams(undefined, { replace: true });
-      return;
-    }
+    // if (g === value) {
+    //   setSearchParams(undefined, { replace: true });
+    //   return;
+    // }
 
     setSearchParams((prevSearchParams) => {
       const temp = prevSearchParams.get('with_genres');

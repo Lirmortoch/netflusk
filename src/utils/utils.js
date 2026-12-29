@@ -20,3 +20,9 @@ export const shiftDays = (days) => {
   d.setDate(d.getDate() + days);
   return formatDateISO(d);
 };
+export const dateRanges = {
+  'now-playing': () => ({ min: shiftDays(-49), max: shiftDays(0) }),
+  'upcoming':   () => ({ min: shiftDays(1),   max: shiftDays(21) }),
+  'airing-today':() => ({ min: shiftDays(0),   max: shiftDays(0) }),
+  'on-the-air':   () => ({ min: shiftDays(0),   max: shiftDays(7) }),
+};

@@ -6,13 +6,14 @@ export function useFetch(initialValue, fetchFn, fetchFnArgs = [], setToPrev = fa
   const [fetchedData, setFetchedData] = useState(initialValue);
 
   useEffect(() => {
+    const controller = new AbortController();
     let ignore = false;
 
     async function fetchData() {
       setStatus('loading');
 
       try {
-        const data = fetchFnArgs !== null ? await fetchFn(...fetchFnArgs) : await fetchFn();
+        const data = await fetchFn(...fetchFnArgs, controller.signal);
         if (ignore) return;
 
         setFetchedData(prevData => {
@@ -36,7 +37,10 @@ export function useFetch(initialValue, fetchFn, fetchFnArgs = [], setToPrev = fa
     }
 
     fetchData();
-    return () => { ignore = true }
+    return () => { 
+      ignore = true;
+      controller.abort();
+    }
   }, [fetchFn, ...fetchFnArgs]);
 
   return { status, error, fetchedData, setFetchedData }
