@@ -1,10 +1,11 @@
 import { apiReq } from './service';
 
-const getNowPlayingMovies = async (page = 1, signal, ) => apiReq(`/movie/now_playing?language=en-US&page=${page}`, { signal });
-const getPopularMovies = async (page = 1, signal, ) => apiReq(`/movie/popular?language=en-US&page=${page}`, { signal });
-const getTopRatedMovies = async (page = 1, signal, ) => apiReq(`/movie/top_rated?language=en-US&page=${page}`, { signal });
-const getUpcomingMovies = async (page = 1, signal, ) => apiReq(`/movie/upcoming?language=en-US&page=${page}`, { signal });
-const getTrendingMovies = async (time_window = 'day', signal, ) => apiReq(`/trending/movie/${time_window}?language=en-US`, { signal });
+const getNowPlayingMovies = async (signal, page = 1, ) => apiReq(`/movie/now_playing?language=en-US&page=${page}`, { signal });
+const getPopularMovies = async (signal, page = 1, ) => apiReq(`/movie/popular?language=en-US&page=${page}`, { signal });
+
+const getTopRatedMovies = async (signal, page = 1, ) => apiReq(`/movie/top_rated?language=en-US&page=${page}`, { signal });
+const getUpcomingMovies = async (signal, page = 1, ) => apiReq(`/movie/upcoming?language=en-US&page=${page}`, { signal });
+const getTrendingMovies = async (signal, time_window = 'day', ) => apiReq(`/trending/movie/${time_window}?language=en-US`, { signal });
 
 const getMoviesGenres = async (signal) => apiReq('/genre/movie/list', { signal });
 

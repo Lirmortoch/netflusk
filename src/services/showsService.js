@@ -1,10 +1,10 @@
 import { apiReq } from './service';
 
-const getAiringTodayShows = async (page = 1, signal, ) => apiReq(`/tv/airing_today?language=en-US&page=${page}`, { signal });
-const getOnTheAirTodayShows = async (page = 1, signal, ) => apiReq(`/tv/on_the_air?language=en-US&page=${page}`, { signal });
-const getPopularShows = async (page = 1, signal, ) => apiReq(`/tv/popular?language=en-US&page=${page}`, { signal });
-const getTopRatedShows = async (page = 1, signal, ) => apiReq(`/tv/top_rated?language=en-US&page=${page}`, { signal });
-const getTrendingShows = async (time_window = 'day', signal, ) => apiReq(`/trending/tv/${time_window}?language=en-US`, { signal });
+const getAiringTodayShows = async (signal, page = 1, ) => apiReq(`/tv/airing_today?language=en-US&page=${page}`, { signal });
+const getOnTheAirTodayShows = async (signal, page = 1, ) => apiReq(`/tv/on_the_air?language=en-US&page=${page}`, { signal });
+const getPopularShows = async (signal, page = 1, ) => apiReq(`/tv/popular?language=en-US&page=${page}`, { signal });
+const getTopRatedShows = async (signal, page = 1, ) => apiReq(`/tv/top_rated?language=en-US&page=${page}`, { signal });
+const getTrendingShows = async (signal, time_window = 'day', ) => apiReq(`/trending/tv/${time_window}?language=en-US`, { signal });
 
 const getShowsGenres = async (signal, ) => apiReq('/genre/tv/list', { signal });
 
