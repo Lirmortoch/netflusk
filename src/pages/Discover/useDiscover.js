@@ -46,7 +46,7 @@ const useDiscover = () => {
   }, [moviesOrShows]);
 
   const [typeText, setTypeText] = useState('Discover');
-  const [genreText, setGenreText] = useState([]);
+  const [genreText, setGenreText] = useState('Select genres');
   const [adultText, setAdultText] = useState('No');
 
   const query = useMemo(() => {
@@ -108,14 +108,17 @@ const useDiscover = () => {
     setBlockData([]);
 
     setGenreText(prevGenreText => {
-      if (prevGenreText.includes(text)) return prevGenreText.filter(item => item !== text);
-      return prevGenreText.concat(text);
+      if (prevGenreText === 'Select genres') return text;
+
+      if (prevGenreText.includes(text) && prevGenreText !== text) return prevGenreText.split(', ').filter(item => item !== text).join(', ');
+
+      if (prevGenreText === text && prevGenreText.length === text.length) return 'Select genres';
+
+      return prevGenreText.concat(`, ${text}`);
     });
 
-    // if (g === value) {
-    //   setSearchParams(undefined, { replace: true });
-    //   return;
-    // }
+    if (g === value) {
+    }
 
     setSearchParams((prevSearchParams) => {
       const temp = prevSearchParams.get('with_genres');
@@ -154,7 +157,7 @@ const useDiscover = () => {
 
     setBlockData([]);
     setTypeText('Discover');
-    setGenreText([]);
+    setGenreText('Select genres');
     setAdultText('No');
 
     searchParams.delete('type');

@@ -88,7 +88,7 @@ export default function Filters({
         <Filter
           btn={
             <FilterBtn
-              text={genreText.length === 0 ? 'Select genres' : genreText.join(', ')}
+              text={genreText}
               title={"Genres"}
               defaultVal={newGenres === ''}
             />

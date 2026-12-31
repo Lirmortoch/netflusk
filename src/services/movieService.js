@@ -9,11 +9,11 @@ const getTrendingMovies = async (signal, time_window = 'day', ) => apiReq(`/tren
 
 const getMoviesGenres = async (signal) => apiReq('/genre/movie/list', { signal });
 
-const getDiscoverMovies = async (params, signal) => apiReq('/discover/movie', { params, signal });
-const getFilteredNowPlayingMoviesByGenre = async (params, signal) => apiReq('/discover/movie?sort_by=popularity.desc&with_release_type=2|3', { params, signal });
-const getFilteredPopularMoviesByGenre = async (params, signal) => apiReq('/discover/movie?sort_by=popularity.desc', { params, signal });
-const getFilteredTopRatedMoviesByGenre = async (params, signal) => apiReq('/discover/movie?sort_by=vote_average.desc&vote_count.gte=200', { params, signal });
-const getFilteredUpcomingMoviesByGenre = async (params, signal) => apiReq('/discover/movie?sort_by=popularity.desc&with_release_type=2|3', { params, signal });
+const getDiscoverMovies = async (signal, params, ) => apiReq('/discover/movie', { params, signal });
+const getFilteredNowPlayingMoviesByGenre = async (signal, params, ) => apiReq('/discover/movie?sort_by=popularity.desc&with_release_type=2|3', { params, signal });
+const getFilteredPopularMoviesByGenre = async (signal, params, ) => apiReq('/discover/movie?sort_by=popularity.desc', { params, signal });
+const getFilteredTopRatedMoviesByGenre = async (signal, params, ) => apiReq('/discover/movie?sort_by=vote_average.desc&vote_count.gte=200', { params, signal });
+const getFilteredUpcomingMoviesByGenre = async (signal, params, ) => apiReq('/discover/movie?sort_by=popularity.desc&with_release_type=2|3', { params, signal });
 
 export {
   getNowPlayingMovies,

@@ -13,19 +13,20 @@ export function useFetch(initialValue, fetchFn, fetchFnArgs = [], setToPrev = fa
       setStatus('loading');
 
       try {
-        const data = await fetchFn(...fetchFnArgs, controller.signal);
+        const data = await fetchFn(controller.signal, ...fetchFnArgs,);
         if (ignore) return;
 
         setFetchedData(prevData => {
-          if (saveOnlyThis !== false) {
-            if (setToPrev === false) return data[saveOnlyThis];  
-            
-            return setToPrev === 'object' ? {...prevData, saveOnlyThis: data[saveOnlyThis]} : arrayNeedsDestruction ? [...prevData, ...data[saveOnlyThis]] : [...prevData, data[saveOnlyThis]];
+          const value = saveOnlyThis !== false ? data[saveOnlyThis] : data;
+
+          if (setToPrev === false) return value;
+          if (setToPrev === 'object') {
+            return saveOnlyThis !== false
+              ? { ...prevData, [saveOnlyThis]: value }  
+              : { ...prevData, ...value };              
           }
 
-          if (setToPrev === false) return data;
-
-          return setToPrev === 'object' ? {...prevData, data} : arrayNeedsDestruction ? [...prevData, ...data] : [...prevData, data];
+          return arrayNeedsDestruction ? [...prevData, ...value] : [...prevData, value];
         });
         setStatus('succeeded');
       }

@@ -8,12 +8,12 @@ const getTrendingShows = async (signal, time_window = 'day', ) => apiReq(`/trend
 
 const getShowsGenres = async (signal, ) => apiReq('/genre/tv/list', { signal });
 
-const getDiscoverShows = async (params, signal, ) => apiReq('/discover/tv', { params, signal });
+const getDiscoverShows = async (signal, params, ) => apiReq('/discover/tv', { params, signal });
 
-const getFilteredAiringTodayShowsByGenre = async (params, signal) => apiReq('/discover/tv?sort_by=popularity.desc', { params, signal });
-const getFilteredOnTheAirShowsByGenre = async (params, signal) => apiReq('/discover/tv?sort_by=popularity.desc', { params, signal });
-const getFilteredPopularShowsByGenre = async (params, signal) => apiReq('/discover/tv?sort_by=popularity.desc', { params, signal });
-const getFilteredTopRatedShowsByGenre = async (params, signal) => apiReq('/discover/tv?sort_by=vote_average.desc&vote_count.gte=200',  {params, signal });
+const getFilteredAiringTodayShowsByGenre = async (signal, params, ) => apiReq('/discover/tv?sort_by=popularity.desc', { params, signal });
+const getFilteredOnTheAirShowsByGenre = async (signal, params, ) => apiReq('/discover/tv?sort_by=popularity.desc', { params, signal });
+const getFilteredPopularShowsByGenre = async (signal, params, ) => apiReq('/discover/tv?sort_by=popularity.desc', { params, signal });
+const getFilteredTopRatedShowsByGenre = async (signal, params, ) => apiReq('/discover/tv?sort_by=vote_average.desc&vote_count.gte=200',  { params, signal });
 
 export {
   getAiringTodayShows,
