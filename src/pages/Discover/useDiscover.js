@@ -118,6 +118,9 @@ const useDiscover = () => {
     });
 
     if (g === value) {
+      const tempParams = searchParams.toString().replace(/(\&||)with_genres=([0-9]+||)(\&||)/, '&');
+      setSearchParams(tempParams);
+      return;
     }
 
     setSearchParams((prevSearchParams) => {

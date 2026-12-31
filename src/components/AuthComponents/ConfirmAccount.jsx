@@ -11,11 +11,11 @@ export default function ConfirmAccount({}) {
 
   useEffect(() => {
     const approvalUrl = `https://www.themoviedb.org/authenticate/${request_token}?redirect_to=${encodeURIComponent(window.location.origin + '/auth/callback')}`;
+    window.location.href = approvalUrl;
     
     const timer = setTimeout(() => {
-      window.location.href = approvalUrl;
       setIsOpen(false);
-    }, 250);
+    }, 1500);
 
     return () => {
       clearTimeout(timer);
