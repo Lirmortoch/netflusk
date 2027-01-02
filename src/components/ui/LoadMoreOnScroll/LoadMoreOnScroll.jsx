@@ -1,16 +1,19 @@
 import { useRef } from "react";
 import useLoadMoreOnScroll from './useLoadMoreOnScroll';
 
-export default function LoadMoreOnScroll({ children, Loader, handleFunc, visibilityCoefficient = 0.5 }) {
+export default function LoadMoreOnScroll({ Loader, handleFunc, addClasses = undefined, visibilityCoefficient = 0.5, text = undefined }) {
   const elemRef = useRef();
 
-  const {
-    show,
-  } = useLoadMoreOnScroll(elemRef, visibilityCoefficient, handleFunc);
-
+  useLoadMoreOnScroll(elemRef, visibilityCoefficient, handleFunc);
+  
   return (
-    <div ref={elemRef} className="load-more-on-scroll">
-      {show ? children : <Loader />}
+    <div ref={elemRef} className={`load-more-on-scroll${addClasses === undefined ? '' : ` ${addClasses}`}`}>
+      {text === undefined ? <Loader /> : (
+        <>
+          <p className={`${addClasses === undefined ? '' : `${addClasses}__text`}`}>{text}</p>
+          <Loader />
+        </>
+      )}
     </div>
   );
 }

@@ -62,6 +62,8 @@ export default function Discover({}) {
           blockStatus={blockStatus}
           blockError={blockError}
           blockData={blockData}
+
+          handleSetPage={handleSetPage}
         />
       </section>
     </PageWithSwitcher>

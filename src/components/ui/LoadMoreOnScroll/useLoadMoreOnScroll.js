@@ -1,16 +1,17 @@
-const LoadMoreOnScroll = (elemRef, visibilityCoefficient, handleFunc) => {
-  const [show, setShow] = useState(false);
+import { useEffect } from "react";
 
+const LoadMoreOnScroll = (elemRef, visibilityCoefficient, handleFunc) => {
   useEffect(() => {
     const elem = elemRef.current;
+    let timer;
+    
     if (!elem) return;
 
     const observer = new IntersectionObserver(([entry]) => {
       const fullyVisible = entry.intersectionRatio >= visibilityCoefficient;
 
       if (fullyVisible) {
-        setShow(true);
-        observer.unobserve(elem);
+        timer = setTimeout(() => handleFunc(), 500);
       }
     }, {
       root: null,
@@ -20,13 +21,10 @@ const LoadMoreOnScroll = (elemRef, visibilityCoefficient, handleFunc) => {
     observer.observe(elem);
 
     return () => {
+      clearTimeout(timer);
       observer.disconnect();
     };
   }, []);
-
-  return {
-    show,
-  }
 }
 
 export default LoadMoreOnScroll;

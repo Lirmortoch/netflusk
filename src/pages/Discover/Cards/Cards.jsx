@@ -6,8 +6,10 @@ import { normalizeMovie, normalizeShow } from '../../../utils/normalizeData';
 import MovieShowCard from "../../../components/ui/MovieShowCard/MovieShowCard";
 import ErrorWithReload from '../../../components/ui/ErrorWithReload/ErrorWithReload';
 import CardsLoader from "./CardsLoader";
+import LoadMoreOnScroll from "../../../components/ui/LoadMoreOnScroll/LoadMoreOnScroll";
+import Loader1 from '../../../components/ui/Loaders/Loader1';
 
-export default function Cards({ moviesOrShows, blockStatus, blockError, blockData, }) {
+export default function Cards({ moviesOrShows, blockStatus, blockError, blockData, handleSetPage }) {
   const dispatch = useDispatch();
 
   const isError = blockError && blockStatus === 'failed';
@@ -41,6 +43,8 @@ export default function Cards({ moviesOrShows, blockStatus, blockError, blockDat
       {
         cards.map((item) => <MovieShowCard key={item.id} extraClasses={'card-1 card-2'} name={item.name} date={item.date} rating={item.rating} poster_path={item.poster_path} />)
       }
+
+      <LoadMoreOnScroll Loader={Loader1} handleFunc={handleSetPage} visibilityCoefficient={0.95} addClasses={'cards-loader'} text={'Loading more content'} />
     </ul>
   );
 }
